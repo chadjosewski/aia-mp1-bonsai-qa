@@ -151,6 +151,10 @@ class SplitPrompt(BaseModel):
     # same request would be cut off the same way at temperature 0. Without this text
     # a cut-off answer is not asked for again.
     cut_off_note: str | None = None
+    # false: record the model's own verdicts, without the code checks on its findings.
+    # For a judge model whose findings are written in a different form from the one the
+    # checks were built for (decided for the Sonnet judge, judge_v20s, 2026-12-12).
+    code_checks: bool = True
     dimensions: dict[str, DimensionPrompt]
 
     @model_validator(mode="after")
@@ -520,7 +524,11 @@ def _judge_by_dimension(
         result = ask(name, render_dimension_prompt(prompt, rubric, section, item, name, stages))
         if result.parsed is None:
             return None, attempts, f"{name}: {result.error or 'no valid answer'}", latency, reported
-        checks[name] = _confirm_quotes(result.parsed, prompt.dimensions[name], section, item)
+        checks[name] = (
+            _confirm_quotes(result.parsed, prompt.dimensions[name], section, item)
+            if prompt.code_checks
+            else result.parsed
+        )
     return checks, attempts, None, latency, reported
 
 
@@ -574,6 +582,11 @@ def _confirm_quotes(
 CHECKS_VERSION = "checks-2"  # the code checks applied to the judge's findings
 
 
+def checks_version(split: SplitPrompt | None) -> str:
+    """The code checks a judge prompt's labels are scored with ("none" when switched off)."""
+    return CHECKS_VERSION if split is None or split.code_checks else "none"
+
+
 def rescore_judge(
     config: Config, sections: list[Section], rubric: Rubric, prompt_path: Path, run_id: str
 ) -> dict[str, object]:
@@ -591,8 +604,9 @@ def rescore_judge(
     manifest_path = out_dir / "run.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     before = manifest.get("checks_version", "checks-1")
-    if before == CHECKS_VERSION:
-        raise ValueError(f"{out_dir} was already scored with {CHECKS_VERSION}")
+    target = checks_version(split)
+    if before == target:
+        raise ValueError(f"{out_dir} was already scored with {target}")
     labels_path = out_dir / "labels.jsonl"
     labels_path.replace(out_dir / f"labels.{before}.jsonl")
     rows = []
@@ -605,16 +619,21 @@ def rescore_judge(
         for name in DIMENSIONS:
             answers = [a for a in record["attempts"] if a.get("dimension") == name and a.get("valid")]
             check = DimensionCheck.model_validate_json(answers[-1]["raw_response"])
-            checks[name] = _confirm_quotes(check, split.dimensions[name], section, row["item"])
+            checks[name] = (
+                _confirm_quotes(check, split.dimensions[name], section, row["item"])
+                if split.code_checks
+                else check
+            )
+        # The labels belong to this prompt version, also when the log was copied from another.
         label = checks_to_label(record["trace_id"], checks, record["rubric_version"],
-                                record["judge_prompt_version"])
+                                prompt_path.stem)
         rows.append(label.model_dump_json())
     labels_path.write_text("".join(f"{line}\n" for line in rows), encoding="utf-8")
-    manifest["checks_version"] = CHECKS_VERSION
-    manifest.setdefault("rescored", []).append({"from": before, "to": CHECKS_VERSION,
+    manifest["checks_version"] = target
+    manifest.setdefault("rescored", []).append({"from": before, "to": target,
                                                 "at": utc_now()})
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    return {"rescored": len(rows), "from": before, "to": CHECKS_VERSION}
+    return {"rescored": len(rows), "from": before, "to": target}
 
 
 def run_judge(
@@ -688,7 +707,7 @@ def run_judge(
     write_json(
         manifest_path,
         {**identity, "generator_temperature": config.generator.temperature, "started": started,
-         "checks_version": CHECKS_VERSION},
+         "checks_version": checks_version(split)},
     )
 
     labels_path = out_dir / "labels.jsonl"
