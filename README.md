@@ -60,6 +60,61 @@ are in [`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md).
 The first attempt's results are in [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md)
 and `results/baseline-001`, `corrected-001`, `corrected-002`; its charts are in
 `visualizations/first-attempt/`.
+## Reproduce the redo (curated Bonsai book)
+
+The figures in Results come from these commands. They need, besides `uv sync`:
+- a checkout of [cjosewski/bonsai-book](https://github.com/cjosewski/bonsai-book) (tag
+  `v1.3` is commit `7d3c832`; curation reads that commit, whatever is checked out);
+- a local OpenAI-compatible server for the generator: llama-server with
+  Qwen3.5-122B-A10B Q4_K_M, thinking off (`--jinja --reasoning off`), on port 18081;
+- [Claude Code](https://code.claude.com) for the judge, the critic and the rewrites,
+  signed in with a Claude subscription or given an API key (see the shim below).
+
+```bash
+cp config.claude.example.toml config.claude.toml
+
+# 0. Curate the book (already done: curation/bonsai-book-v1.3/ is in the repository).
+#    Re-running it rebuilds the same sections.jsonl byte for byte.
+uv run mp1 curate --book ../bonsai-book --source bonsai-book@v1.3
+
+# The judge's endpoint: a local OpenAI-compatible server that answers with `claude -p`.
+# --billing api reads an Anthropic API key from ~/.config/mp1/anthropic_api_key
+# (never from this repository); without it the Claude Code login is used.
+uv run python scripts/claude_cli_shim.py --model sonnet --port 18090 --billing api
+
+# 1-2. Baseline: 120 slots, gate-v2 keeps 100 (20 per category).
+uv run mp1 generate --config config.claude.toml --run-id book-baseline-003 --prompt prompts/generator_v1.md
+uv run mp1 gate --config config.claude.toml --run-id book-baseline-003
+
+# 3. Human labels (40 baseline items: 25 for tuning, 15 held out).
+uv run mp1 label --config config.claude.toml --run-id book-baseline-003 --per-category 8
+
+# 4. The calibrated judge on every item, with the agreement in its summary.
+uv run mp1 judge --config config.claude.toml --run-id book-baseline-003 --prompt prompts/judge_v20s.toml
+
+# 6B. Correction, stage 1: Qwen first drafts, critic_v3 checks, Sonnet rewrites, 4 rounds.
+uv run mp1 generate --config config.claude.toml --run-id book-corrected-001 \
+  --prompt prompts/generator_v5.md --critic prompts/critic_v3.toml --rounds 4 --rewriter critic
+
+# 6B. Correction, stage 2: the judge as verifier on the items it fails, up to 3 rounds.
+uv run python scripts/judge_loop.py --config config.claude.toml \
+  --from-run book-corrected-001 --to-run book-corrected-002 --rounds 3
+
+# 2-4 again on the corrected run. Its gate fails on first-attempt schema validity
+# (85.8%), so labeling needs --allow-failed-gate; see docs/REQUIREMENTS-CHECK.md.
+uv run mp1 gate --config config.claude.toml --run-id book-corrected-002
+uv run mp1 judge --config config.claude.toml --run-id book-corrected-002 --prompt prompts/judge_v20s.toml
+uv run mp1 label --config config.claude.toml --run-id book-corrected-002 --per-category 4 --allow-failed-gate
+
+# 5. Metrics, the check of every target, and the charts.
+uv run mp1 analyze --config config.claude.toml --baseline book-baseline-003 \
+  --corrected book-corrected-002 --judge judge_v20s
+```
+
+A fresh run will not reproduce the figures exactly: the generator runs at temperature
+0.7, and Claude Code cannot set the judge's temperature, so the judge's verdicts vary
+from run to run (seven items passed inside the judge loop and failed the fresh pass).
+The runs behind the Results are exported in `results/`.
 ## Limits found in the first attempt, for the RAG project
 
 Each of these comes from the judge or the critic not having the right text in front of

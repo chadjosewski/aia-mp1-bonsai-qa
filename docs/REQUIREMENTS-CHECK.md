@@ -36,7 +36,7 @@ book-corrected-002 --judge judge_v20s`).
 | Category distribution computed | Met | `gate_report.json`, `visualizations/category_distribution.png` |
 | Each category at least 20% | Met: exactly 20% of the kept set | `gate_report.json` |
 | Gate pass rate and drop counts per check reported | Met | `gate_report.json` |
-| Only items that clear the gate go to labeling and judging | Met | `retained.jsonl` |
+| Only items that clear the gate go to labeling and judging | Every labeled and judged item cleared the per-item checks. **Not followed at batch level for the corrected run:** its batch failed the first-attempt schema rule, and it was labeled and judged anyway (`--allow-failed-gate`) rather than regenerated | `retained.jsonl`, `gate_report.json` |
 | Gate passed | Baseline: Met. Corrected: fails only on the first-attempt schema rule above | `gate_report.json` |
 
 ## Step 3: Human labeling (CLI)
@@ -53,7 +53,7 @@ book-corrected-002 --judge judge_v20s`).
 | --- | --- | --- |
 | Judge scores all 6 dimensions for every item | Met: `judge_v20s` on all 100 items of both runs | `judge/judge_v20s/labels.jsonl` |
 | Structured output (Instructor / Pydantic) | Met | `src/mp1/judge.py` |
-| Lower temperature than the generator | **Met (reading).** The run records 0 against 0.7, but Claude Code's non-interactive mode cannot set temperature, so Sonnet runs at its default (D-PLAN.88) | `judge/*/run.json`, `scripts/claude_cli_shim.py` |
+| Lower temperature than the generator | **Not met.** The run records 0 against 0.7, but Claude Code's non-interactive mode cannot set temperature: the shim ignores it, and Sonnet runs at its default, which is not lower than the generator's 0.7 (D-PLAN.88) | `judge/*/run.json`, `scripts/claude_cli_shim.py` |
 | Labels saved with a trace_id | Met | `judge/*/labels.jsonl` |
 
 ## Step 5: Analysis and visualization
@@ -79,7 +79,7 @@ book-corrected-002 --judge judge_v20s`).
 | Item | Redo | Evidence |
 | --- | --- | --- |
 | Worst segment × worst dimension identified with the calibrated judge | Met: D4 (10%), worst in coordination and files (5%) | `ITERATION_LOG.md` iteration 21 |
-| Correction revised with a documented reason | Met | `ITERATION_LOG.md` iterations 21 to 24 |
+| Generator prompt revised with a documented reason (segment, dimension, pass rate) | **Partly met.** Each change is documented with the dimension and pass rate it targets, but the correction that reached the result is the loop (critic, Sonnet rewrites, the judge as verifier), not a generator-prompt change targeted at coordination and files. The final run uses `generator_v5`, from the first attempt; `generator_v6` was tried and reverted | `ITERATION_LOG.md` iterations 21 to 24 |
 | Steps 1 to 5 re-run with the correction | Met | `results/book-corrected-002/` |
 | Baseline overall failure rate at least 15% | Met: 97% (judge), 97.5% (reviewer) | `book-comparison.json` |
 | Post-correction failure rate at most 20% of the baseline | Met: 19% against 97%, a reduction of 80.4% (judge); 94.9% (reviewer) | `book-comparison.json` |
@@ -122,13 +122,19 @@ book-corrected-002 --judge judge_v20s`).
 
 ## Summary
 
+The README's "Reproduce the redo" section gives the commands behind every figure.
+
 The redo meets every structural, logging and documentation item, the Phase A gate, the
 baseline failure rate, the 80% failure reduction and the 80% overall pass rate. It does
 not meet:
 - **the D4 target after correction:** 91% against 95%;
 - **schema validity on the first attempt in the corrected run:** 85.8%, reported at 100%
   after retry as a recorded reading (D-PLAN.95);
-- **a judge at a lower temperature than the generator,** which Claude Code cannot set.
+- **a judge at a lower temperature than the generator,** which Claude Code cannot set;
+- **the gate before labeling, for the corrected run:** its batch failed the schema rule and
+  was labeled and judged anyway;
+- **a generator-prompt change targeted at the worst segment:** the result came from the
+  correction loop, with the generator prompt unchanged from `generator_v5`.
 
 How the result was reached, including a frontier model as judge, critic and rewriter and
 the judge used as its own verifier, is set out in [`MP1-SUMMARY.md`](MP1-SUMMARY.md).

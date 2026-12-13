@@ -150,16 +150,21 @@ conditions ("may" became "must").
    judge passed them. The reviewer's blind labels of 20 corrected items (19 pass, 95 to
    100% agreement) are the evidence that the items improved, not only the judge's opinion
    of them.
-3. **No temperature 0.** Neither the Sonnet judge nor the rewrites can be pinned, so a
-   repeat run would give somewhat different figures.
+3. **No temperature control.** Claude Code cannot set temperature, so the Sonnet judge is
+   not at a lower temperature than the generator, as the brief requires, and a repeat
+   run would give somewhat different figures.
 4. **D4 at 91%, not 95%.** Nine items still add or change something the source does not
    say, most of them on short troubleshooting sections.
 5. **A rubric conflict on sections with no risk.** D2 requires a named risk; when the
    section gives none, a risk taken from the hazard list often does not fit and fails D4.
    This is the main remaining cause of failures and an open item for the rubric.
 6. **Schema validity on the first attempt fell to 85.8%.** The local model wrapped JSON
-   in code fences or gave two steps where three are required. The fix for next time is to
-   accept fenced JSON or constrain the output to the schema.
+   in code fences or gave two steps where three are required. The corrected batch
+   therefore failed the gate and was labeled and judged anyway. The fix for next time is
+   to accept fenced JSON or constrain the output to the schema.
+7. **The correction is the loop, not a targeted prompt change.** The final run uses
+   `generator_v5`; the brief asks for a generator-prompt change aimed at the worst segment
+   (coordination and files × D4).
 
 ## 8. Lessons
 
