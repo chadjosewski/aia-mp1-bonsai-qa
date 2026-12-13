@@ -387,3 +387,130 @@ rubric-v1 wording of D4. Those labels are kept as
 `runs/corrected-00N/human_labels.old-criteria-20261207.jsonl`, and both runs were labeled
 again in full under rubric-v2 on 2026-12-07. Every human figure above and in the README
 comes from the second labels.
+
+## The redo on the curated Bonsai book (v1.3)
+
+After the instructor's review on December 9 (D-PLAN.76), Mini Project 1 was redone on
+Chad's curated Bonsai book. Figures for the judge's agreement come from the labels as
+they stand after Chad's adjudications; `mp1 analyze` recomputes them from
+`human_labels.jsonl` and `label_history.json`.
+
+### Iteration 16: The curated book as the source, and a 100-item data set
+
+- **Date:** 2026-12-10
+- **Change:** Sections cut from book release v1.3 by sub-chapter, each with its category
+  from the faceted taxonomy and curation notes (starting state, the book's risks for the
+  chapter, the chapter's panel references, all in full). 120 slots, 24 per category;
+  gate-v2 keeps exactly 100, 20 per category. `book-baseline-002` was superseded by
+  `book-baseline-003` once curation notes were found clipped in 40 of 100 items.
+- **Hypothesis:** With curated, self-contained passages, the judge and the generator
+  have the evidence the first attempt lacked.
+- **Result:** `book-baseline-003`: 120 generated, 99.2% schema-valid on the first
+  attempt, gate passed, 100 kept.
+- **Decision:** `book-baseline-003` is the baseline (D-PLAN.82 to .84).
+- **Next step:** Label the baseline and calibrate the judge.
+
+### Iteration 17: Rubric-v4 and rubric-v5; judge_v17 to judge_v19
+
+- **Date:** 2026-12-10 to 2026-12-11
+- **Change:** Rubric-v4 and rubric-v5 write Chad's labeling rules into the anchors: a
+  real tool in the wrong place fails D3; a closing action is a D1 stage, a closing
+  observation is not; naming the existing thing the steps work on states the starting
+  point (D5). `judge_v17` to `judge_v19` followed each anchor change.
+- **Hypothesis:** Most disagreements were the anchors and the labels reading the rules
+  differently, not the judge.
+- **Result:** On 25 labels, `judge_v17` 60 / 88 / 68 / 96 / 92 / 88%; `judge_v18` 64 / 88
+  / 76 / 96 / 48 / 88%. D1 and D5 stayed under 80%. Chad judged `judge_v19` too long to be
+  followed well; it was never run.
+- **Decision:** Write a lean judge.
+- **Next step:** `judge_v20`.
+
+### Iteration 18: A lean judge (judge_v20) and a held-out check
+
+- **Date:** 2026-12-11
+- **Change:** `judge_v20` drops the worked examples and states each check in fewer words;
+  the code checks are revised (checks-2). Chad adjudicated six disagreements and labeled
+  15 new items as a held-out set.
+- **Hypothesis:** A shorter prompt is followed more closely.
+- **Result:** On the 40 labels: 80 / 95 / 88 / 80 / 92 / 92%. On the 15 held-out items:
+  80 / 93 / 87 / **73** / 80 / 93%.
+- **Decision:** D4 does not hold on new items. Try a second local model before calling
+  the local judge a failure (D-PLAN.86: if this fails, move to a frontier model).
+- **Next step:** Qwen3.8-27B.
+
+### Iteration 19: A second local model (judge_v20q38)
+
+- **Date:** 2026-12-12
+- **Change:** The same prompt on Qwen3.8-27B.
+- **Result:** On the 40 labels: 82 / 90 / 80 / 88 / 88 / 95%. Held out: 73 / 87 / 73 /
+  **73** / 80 / 100%. About 19 minutes per item.
+- **Decision:** The local-model judge fails Chad's condition. Move the judge to Claude
+  Sonnet 5.5 (D-PLAN.87), run through Claude Code's non-interactive mode
+  (`scripts/claude_cli_shim.py`), on the API credit.
+- **Next step:** Calibrate Sonnet.
+
+### Iteration 20: The Sonnet judge (judge_v20cs, judge_v20s)
+
+- **Date:** 2026-12-12
+- **Change:** `judge_v20cs`: `judge_v20` on Sonnet with the code checks on.
+  `judge_v20s`: the same with the code checks off (`code_checks = false`).
+- **Hypothesis:** A stronger model holds D4 on new items.
+- **Result:** With the checks on, D3 fell to 48%: Sonnet joins quotes and adds notes, so
+  the lookups built for Qwen failed 16 correct D3 findings and 5 D1 findings. With the
+  checks off: 85 / 92 / 88 / 90 / 85 / 90% on the 40 labels, 87 / 87 / 80 / 93 / 80 / 87%
+  held out.
+- **Decision:** `judge_v20s` is calibrated; Phase A is met. The checks were switched off
+  after seeing the result, and this is recorded as such (D-PLAN.88). The judge cannot run
+  at temperature 0.
+- **Next step:** Judge the baseline; start Phase B.
+
+### Iteration 21: Phase B with the local model rewriting (critic_v3)
+
+- **Date:** 2026-12-12
+- **Change:** Baseline judged by `judge_v20s`: 97% fail; D4 10% (coordination and files
+  5%) is the worst dimension, then D1 48% and D3 49%. `critic_v3` updates the
+  check-and-rewrite loop's critic to the book and rubric-v5. Trials on 10 slots with
+  `generator_v5` and Qwen rewriting: 2 rounds (`book-corrected-trial-001`), 4 rounds
+  (`-002`).
+- **Hypothesis:** The loop removes invented content, which is easier than adding.
+- **Result:** 3/10 then 5/9 pass all six; D4 70% then 78%. The critic had flagged six of
+  the seven judge failures; the local model did not fix them. "Common problems" sections
+  failed on tips and safety notes.
+- **Decision:** Try targeted prompt changes.
+
+### Iteration 22: Troubleshooting rules (generator_v6, critic_v4)
+
+- **Date:** 2026-12-12
+- **Change:** Rules for "Common problems" sections, tips and conditional words; a
+  narrower rewrite request. Trial `book-corrected-trial-003`, 4 rounds.
+- **Result:** 4/10. Forcing a hazard-list risk onto sections with no risk produced safety
+  notes the judge failed as invented (D4 60%).
+- **Decision:** Revert to `generator_v5` / `critic_v3`; let Sonnet do the rewrites
+  (D-PLAN.93).
+
+### Iteration 23: Sonnet rewrites (mp1 generate --rewriter critic)
+
+- **Date:** 2026-12-12
+- **Change:** The rewrites in the loop run on the critic's model, Sonnet; the first
+  drafts stay Qwen's. Trial `book-corrected-trial-004`, then the full run
+  `book-corrected-001`.
+- **Result:** Trial 9/10. Full run: 36 of 75 judged items pass (48%); the same ten slots
+  passed 3 of 10, so the trial was lucky. Of the 48 items the critic called clean, the
+  judge failed 22. A connection failure stopped the local generator for slots 80 to 119;
+  they were regenerated.
+- **Decision:** Use the judge itself as the verifier in a second stage (D-PLAN.94).
+
+### Iteration 24: The judge as verifier (scripts/judge_loop.py)
+
+- **Date:** 2026-12-12 to 2026-12-13
+- **Change:** For each item the judge failed, its reasons go to Sonnet for a rewrite and
+  the judge checks again, up to three rounds; the version with the fewest failing
+  dimensions is kept. Output `book-corrected-002`, then a fresh judge pass on all 100.
+- **Hypothesis:** Removing the critic/judge disagreement lifts the pass rate past 80%.
+- **Result:** 81 of 100 pass all six (19% fail, an 80.4% reduction). D1 99%, D2 94%, D3
+  99%, D4 91%, D5 100%, D6 96%. Seven items passed in the loop and failed the fresh pass.
+  Chad labeled 20 corrected items blind: 19 pass; agreement with the judge 100 / 95 / 100
+  / 100 / 100 / 100%. Schema validity on the first attempt: 85.8% (100% after retry).
+- **Decision:** MP1 is done (D-PLAN.96): the overall targets are met, D4 misses its 95%
+  target at 91%, and schema validity is reported after retry (D-PLAN.95).
+- **Next step:** Submission at the end of the course.

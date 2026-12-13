@@ -11,73 +11,56 @@ evidence the generator, the judge and the human reviewer use.
 
 ## Status
 
-Finished on 2026-12-07. The pipeline runs end to end and every step of the brief was
-carried out. The calibration target and the improvement targets were **not met**; the
-Results section says by how much, and why.
-[`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md) summarises the process, what was changed,
-what worked, what did not, and the results.
-[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the course's final
-checklist against this repository, with evidence and what the redo must do.
+Done on 2026-12-13, redone on Chad's curated Bonsai book (release v1.3) after the
+instructor's review of the first attempt. The judge is calibrated, and after correction
+81 of 100 items pass all six dimensions (an 80.4% reduction in failures). One
+per-dimension target is not met: D4 at 91% against 95%.
+[`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md) summarises the redo: the process, what
+worked, what did not, the results and their limits.
+[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the
+course's final checklist, with evidence. The first attempt, on the Bonsai documentation,
+is in [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md); the rest of this README
+still describes the pipeline as built for it, and the commands are the same.
 
 | Step | What it does | State |
 | --- | --- | --- |
-| 1 | Generate items from one prompt, set by category and section | `baseline-001`, `corrected-001` and `corrected-002`: 80 slots each, 99% to 100% schema-valid on the first attempt |
-| 2 | First-pass gate | All three passed: 79, 79 and 80 of 80 items kept |
-| 3 | Human labels | 25 items per run, under rubric-v2 (see Step 3 for how they were made) |
-| 4 | LLM judge on every item | `judge_v15`, frozen for Phase B, has labeled every gated item of all three runs |
-| 5 | Metrics, traces and charts | Run; the charts compare `baseline-001` with `corrected-002` |
-| 6 | Judge calibration, then generator correction | Sixteen judge versions; the frozen one meets 80% agreement on four of six dimensions. Two correction rounds, with a check-and-rewrite loop |
+| 1 | Generate items from one prompt, set by category and section | `book-baseline-003` and `book-corrected-002`: 120 slots each. Schema-valid on the first attempt: 99.2% and 85.8%; 100% after retry |
+| 2 | First-pass gate | gate-v2 keeps exactly 100 items, 20 per category |
+| 3 | Human labels | 40 baseline items (15 of them held out) and 20 corrected items, under rubric-v5 |
+| 4 | LLM judge on every item | `judge_v20s` (Claude Sonnet 5.5) on all 100 items of both runs |
+| 5 | Metrics, traces and charts | `results/book-comparison.json`, `visualizations/` |
+| 6 | Judge calibration, then generator correction | Phase A met before Phase B; correction by a check-and-rewrite loop and a judge-as-verifier stage |
 
 ## Results
 
-Figures as of 2026-12-07, from `mp1 analyze --baseline baseline-001 --corrected
-corrected-002` and the label files. An item passes overall only when it passes all six
+From `mp1 analyze --baseline book-baseline-003 --corrected book-corrected-002 --judge
+judge_v20s` and the label files. An item passes overall only when it passes all six
 dimensions.
 
-**Human labels, 25 items per run, rubric-v2:**
-
-| Run | Overall pass | D1 | D2 | D3 | D4 | D5 | D6 | Improvement |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `baseline-001` | 0% | 72% | 68% | 40% | 0% | 84% | 92% | |
-| `corrected-001` | 4% | 76% | 76% | 96% | 60% | 36% | 80% | 0.04 |
-| `corrected-002` | 12% | 64% | 52% | 100% | 60% | 76% | 76% | 0.12 |
-
-**LLM judge (`judge_v15`), every gated item:**
-
-| Run | Items | Overall pass | D1 | D2 | D3 | D4 | D5 | D6 | Improvement |
+| Run | Labels | Items | Overall pass | D1 | D2 | D3 | D4 | D5 | D6 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `baseline-001` | 79 | 1% | 71% | 80% | 49% | 5% | 96% | 82% | |
-| `corrected-001` | 79 | 18% | 73% | 86% | 76% | 44% | 89% | 84% | 0.17 |
-| `corrected-002` | 80 | 18% | 79% | 84% | 84% | 38% | 95% | 81% | 0.16 |
-| Brief's target | | 80% | 85% | 90% | 95% | 95% | 90% | 85% | 0.80 |
+| `book-baseline-003` | Judge | 100 | 3% | 48% | 82% | 49% | 10% | 86% | 86% |
+| `book-baseline-003` | Reviewer | 40 | 2.5% | 40% | 88% | 60% | 10% | 88% | 100% |
+| `book-corrected-002` | Judge | 100 | **81%** | 99% | 94% | 99% | **91%** | 100% | 96% |
+| `book-corrected-002` | Reviewer | 20 | 95% | 100% | 95% | 100% | 100% | 100% | 100% |
+| Brief's target (corrected) | | | 80% | 85% | 90% | 95% | 95% | 90% | 85% |
 
-**Judge calibration.** On the 50 labeled items it was calibrated against (25 baseline,
-25 pilot), `judge_v15` gives the reviewer's label on 74% (D1), 88% (D2), 74% (D3), 82%
-(D4), 82% (D5) and 90% (D6) of items; the target is 80% on every dimension. On the
-corrected runs, whose items were written differently, agreement falls (`corrected-002`:
-D1 60%, D2 64%, D3 76%, D4 48%, D5 76%, D6 76%), so the judge's corrected-run pass rates
-are less trustworthy than its baseline ones. Where labels are lopsided, agreement
-flatters a judge: a judge that fails every item scores 88% on D4 when the reviewer fails
-44 of 50, so each figure in `ITERATION_LOG.md` comes with the judge's hit rate on the
-reviewer's passes and fails.
+**Failure reduction:** 80.4% by the judge (target 80%), 94.9% by the reviewer.
 
-**Met:** schema validity, item counts, the gate, at least 20 labels per run, a baseline
-failure rate of at least 15%, a measurable drop in the human failure rate, and D5 by the
-judge on `corrected-002`.
-**Not met:** 80% agreement on every dimension, an improvement of 0.80, and every other
-corrected-run threshold.
+**Judge agreement with the reviewer** (`judge_v20s`): 85 / 92 / 88 / 90 / 85 / 90% on the
+40 baseline labels, 87 / 87 / 80 / 93 / 80 / 87% on the 15 of them held out, and 100 / 95
+/ 100 / 100 / 100 / 100% on the 20 corrected items.
 
-**What worked.** Naming controls exactly as the source does, with the code looking each
-tool up, took D3 from 40% to 96 to 100% by the reviewer's labels. Telling the generator to
-stay inside its source took D4 from 0% to 60%. Putting what must exist first at the
-start of the Answer recovered D5 (36% to 76%).
+**How the result was reached,** stated plainly: the first drafts are the local model's
+(Qwen3.5-122B-A10B); the judge, the critic and the rewrites are Claude Sonnet 5.5, which
+cannot run at temperature 0; and a second correction stage used the judge as its own
+verifier, which is why the reviewer's blind labels of corrected items matter. The details
+are in [`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md).
 
-**What did not.** Most items still fail on one dimension or another, so overall pass
-stays low. The second round's stricter loop cost D1 and D2. The check-and-rewrite loop
-cleaned few items: its critic, like the judge, sees one section and runs out of room on
-long items.
-
-## Limits found, for the RAG project
+The first attempt's results are in [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md)
+and `results/baseline-001`, `corrected-001`, `corrected-002`; its charts are in
+`visualizations/first-attempt/`.
+## Limits found in the first attempt, for the RAG project
 
 Each of these comes from the judge or the critic not having the right text in front of
 it. They are the first requirements for the retrieval work that follows this project.

@@ -1,0 +1,92 @@
+{
+  "run_id": "book-baseline-003",
+  "gate_version": "gate-v2",
+  "gate_config_sha256": "a6a9851112b928505b6121bfc22f6dd0f48145c79b5471939deb660c799abf90",
+  "timestamp": "2026-12-10T20:28:57+00:00",
+  "evidence_sections_sha256": "08b5fdde7356cca0c002473f844919145578b0a87fc157f17f4b9d3ed2837e5d",
+  "evidence_matches_run": true,
+  "generated": 120,
+  "schema_valid_first_attempt": 119,
+  "schema_valid_first_attempt_rate": 0.9917,
+  "schema_valid_after_retries": 120,
+  "schema_valid_after_retries_rate": 1.0,
+  "min_schema_validity": 0.95,
+  "schema_validity_pass": true,
+  "passed_item_checks": 113,
+  "item_check_pass_rate": 0.9417,
+  "dropped_by_item_checks": 7,
+  "dropped_by_check": {
+    "d3_out_of_scope_tools": 2,
+    "d3_hotkeys_in_evidence": 3,
+    "d5_question_form": 2
+  },
+  "dropped_by_dimension": {
+    "tool_realism": 5,
+    "context_clarity": 2
+  },
+  "duplicates_removed": 0,
+  "balance_trimmed": 13,
+  "retained": 100,
+  "gate_pass_rate": 0.8333,
+  "min_retained": 100,
+  "retained_per_category": 20,
+  "retained_pass": true,
+  "category_counts": {
+    "generated": {
+      "setup_interface": 24,
+      "modeling": 24,
+      "ifc_data_materials": 24,
+      "documentation_visualization": 24,
+      "coordination_files": 24
+    },
+    "passed_item_checks": {
+      "setup_interface": 21,
+      "modeling": 23,
+      "ifc_data_materials": 24,
+      "documentation_visualization": 23,
+      "coordination_files": 22
+    },
+    "after_dedup": {
+      "setup_interface": 21,
+      "modeling": 23,
+      "ifc_data_materials": 24,
+      "documentation_visualization": 23,
+      "coordination_files": 22
+    },
+    "retained": {
+      "setup_interface": 20,
+      "modeling": 20,
+      "ifc_data_materials": 20,
+      "documentation_visualization": 20,
+      "coordination_files": 20
+    }
+  },
+  "category_shares": {
+    "generated": {
+      "setup_interface": 0.2,
+      "modeling": 0.2,
+      "ifc_data_materials": 0.2,
+      "documentation_visualization": 0.2,
+      "coordination_files": 0.2
+    },
+    "after_dedup": {
+      "setup_interface": 0.1858,
+      "modeling": 0.2035,
+      "ifc_data_materials": 0.2124,
+      "documentation_visualization": 0.2035,
+      "coordination_files": 0.1947
+    },
+    "retained": {
+      "setup_interface": 0.2,
+      "modeling": 0.2,
+      "ifc_data_materials": 0.2,
+      "documentation_visualization": 0.2,
+      "coordination_files": 0.2
+    }
+  },
+  "min_category_share": 0.2,
+  "distribution_generated_pass": true,
+  "distribution_retained_pass": true,
+  "top_up_needed": {},
+  "gate_pass": true
+}

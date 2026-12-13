@@ -1,0 +1,15 @@
+{
+  "run_id": "book-baseline-003",
+  "step": "judge",
+  "judge_prompt_version": "judge_v18",
+  "prompt_sha256": "ca348ec3aa4c36faa0c8a2e4868000f6ed4fc8ed6ee58315f0761418d7d82ea4",
+  "rubric_version": "rubric-v4",
+  "rubric_sha256": "94c3517ffba12538db62747f1f76526c90c41c41529a330f21b28946fa77bb6c",
+  "model": "qwen3.5-122b-a10b",
+  "temperature": 0.0,
+  "mode": "json",
+  "max_tokens": 1500,
+  "max_attempts": 2,
+  "generator_temperature": 0.7,
+  "started": "2026-12-11T00:26:19+00:00"
+}
