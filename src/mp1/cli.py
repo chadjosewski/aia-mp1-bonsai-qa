@@ -97,6 +97,14 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         critic_settings = config.judge.model_copy(
             update={"max_tokens": args.critic_max_tokens or config.judge.max_tokens}
         )
+        rewriter_llm, rewriter_model = None, "generator"
+        if args.rewriter == "critic":
+            # The rewrites run on the critic's model settings, with the generator's
+            # output limit (a rewrite is a whole item, like a first draft).
+            rewriter_settings = critic_settings.model_copy(
+                update={"max_tokens": max(config.generator.max_tokens, critic_settings.max_tokens)}
+            )
+            rewriter_llm, rewriter_model = StructuredLLM(rewriter_settings), rewriter_settings.model
         refiner = Refiner(
             critic=load_critic(args.critic),
             critic_version=args.critic.stem,
@@ -107,6 +115,8 @@ def _cmd_generate(args: argparse.Namespace) -> int:
             gate_sha256=gate_sha,
             hazards=rubric.hazards,
             rounds=args.rounds,
+            rewriter_llm=rewriter_llm,
+            rewriter_model=rewriter_model,
         )
     summary = run_generation(
         config,
@@ -372,6 +382,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     generate.add_argument(
         "--rounds", type=int, default=2, help="rewrites allowed per item with --critic"
+    )
+    generate.add_argument(
+        "--rewriter",
+        choices=["generator", "critic"],
+        default="generator",
+        help="who writes the rewrites with --critic: the generator (default) or the critic's model"
     )
     generate.add_argument(
         "--critic-max-tokens",

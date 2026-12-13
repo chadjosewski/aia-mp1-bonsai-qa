@@ -42,6 +42,11 @@ class Refiner(BaseModel):
     gate_sha256: str
     hazards: list[str]
     rounds: int = Field(ge=1)
+    # Who writes the rewrites: None means the generator itself; otherwise this model
+    # (decided for the book corrected runs, Chad, 2026-12-12: Sonnet rewrites, so the
+    # first draft stays the local generator's and the correction uses a frontier model).
+    rewriter_llm: StructuredLLM | None = None
+    rewriter_model: str = "generator"
 
     def identity(self) -> dict[str, object]:
         return {
@@ -51,6 +56,7 @@ class Refiner(BaseModel):
             "critic_temperature": self.critic_settings.get("temperature"),
             "critic_max_tokens": self.critic_settings.get("max_tokens"),
             "refine_rounds": self.rounds,
+            "rewriter_model": self.rewriter_model,
             "gate_sha256": self.gate_sha256,
             "hazards": self.hazards,
         }
@@ -63,6 +69,7 @@ REFINE_KEYS = (
     "critic_temperature",
     "critic_max_tokens",
     "refine_rounds",
+    "rewriter_model",
     "gate_sha256",
     "hazards",
 )
@@ -312,7 +319,7 @@ def run_generation(
                 section,
                 refiner.gate,
                 refiner.hazards,
-                llm,
+                refiner.rewriter_llm or llm,
                 refiner.critic_llm,
                 refiner.critic,
                 refiner.rounds,
