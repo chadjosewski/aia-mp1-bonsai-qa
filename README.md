@@ -18,7 +18,7 @@ per-dimension target is not met: D4 at 91% against 95%.
 [`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md) summarises the redo: the process, what
 worked, what did not, the results and their limits.
 [`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the
-course's final checklist, with evidence. The first attempt, on the Bonsai documentation,
+course's final checklist, with evidence. [`docs/DATASET-CARD.md`](docs/DATASET-CARD.md) describes the data set on one page, with content hashes in `results/manifest.json`. The first attempt, on the Bonsai documentation,
 is in [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md); the rest of this README
 still describes the pipeline as built for it, and the commands are the same.
 
