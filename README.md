@@ -63,7 +63,7 @@ and `results/baseline-001`, `corrected-001`, `corrected-002`; its charts are in
 ## Reproduce the redo (curated Bonsai book)
 
 The figures in Results come from these commands. They need, besides `uv sync`:
-- a checkout of [cjosewski/bonsai-book](https://github.com/cjosewski/bonsai-book) (tag
+- a checkout of [chadjosewski/bonsai-book](https://github.com/chadjosewski/bonsai-book) (tag
   `v1.3` is commit `7d3c832`; curation reads that commit, whatever is checked out);
 - a local OpenAI-compatible server for the generator: llama-server with
   Qwen3.5-122B-A10B Q4_K_M, thinking off (`--jinja --reasoning off`), on port 18081;
@@ -115,79 +115,71 @@ A fresh run will not reproduce the figures exactly: the generator runs at temper
 0.7, and Claude Code cannot set the judge's temperature, so the judge's verdicts vary
 from run to run (seven items passed inside the judge loop and failed the fresh pass).
 The runs behind the Results are exported in `results/`.
-## Limits found in the first attempt, for the RAG project
+## Limits found, for the RAG project
 
-Each of these comes from the judge or the critic not having the right text in front of
-it. They are the first requirements for the retrieval work that follows this project.
+Curating the source fixed most of what limited the first attempt (its limits are in
+[`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md)). What the redo still runs into
+are the first requirements for the retrieval work:
 
-1. **Reference material it is not shown.** The D4 check does not see the hazard list,
-   so a safety note taken from that list is judged unsupported.
-2. **Fine conditions.** Both judge models miss or overcall qualifiers: "may" against
-   "will", optional against required, a recommendation turned into a rule. No prompt
-   revision lifted D4 agreement past 82%, and thinking or a second model family did
-   not either.
-3. **Pages longer than the window.** Page context stops at 600 words, so steps and
-   warnings further down a page never reach the generator, the critic or the judge.
-4. **Support from the wrong place.** The judge accepts source words on the same topic
-   as support even when they say something narrower.
-5. **One page only.** Quotes are looked up in the item's own section and page; the
-   passage that supports or contradicts a claim can be on another page. Whether "an
-   IFC project must be open" is a real prerequisite depends on how Bonsai works across
-   many pages.
-6. **The same model at every stage.** Generator, critic and judge are all Qwen3.5-122B,
-   so agreement between them may be the model agreeing with itself; the reviewer's
-   labels are the independent measure.
-7. **Too little source text for some categories.** The pinned documentation has 86
-   task-like sections across 25 pages, unevenly spread: 13 for IFC data and materials,
-   14 for files, versions and troubleshooting, 16 for project setup, 20 for modeling
-   and 23 for model exploration. The owner's assessment is that this may be too sparse
-   to answer every category correctly; it has not been measured item by item. A fuller
-   reference, such as the owner's open-source
-   [Bonsai book](https://github.com/cjosewski/bonsai-book), is a candidate source for
-   the retrieval work.
-
-**Instructor review, December 9, 2026.** The instructor's diagnosis is that the root
-problem is the data. A whole documentation manual was used as the data set without
-curation or proper ingestion, and that approach will in all probability fail, however
-the prompts are tuned. Limits 3, 5 and 7 are symptoms of it. See
-[`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md).
+1. **Sections that say little.** Troubleshooting ("Common problems") sections pass least
+   often (12 of 21 after correction, D4 71%): they give a cause and a fix, and little a
+   safety note or a tip can come from.
+2. **A rubric that asks for what the source does not have.** D2 requires a named risk;
+   when the section gives none, a risk from the hazard list often does not fit, and D4
+   fails it. Retrieval from the rest of the book, where the chapter's risks are written,
+   is the natural fix.
+3. **Local models at the edge of the task.** Both local judges held 80% agreement on the
+   items they were tuned on and dropped to 73% on D4 for new items, and the local
+   generator could not fix the problems the critic named. The final result needed a
+   frontier model as judge, critic and rewriter.
+4. **No temperature control on the judge.** Claude Code cannot set it, so the judge's
+   verdicts vary between runs: 7 of 100 items passed inside the judge loop and failed
+   the fresh pass.
 
 ## What is in this repository
 
 | Path | Contents |
 | --- | --- |
-| `results/<run-id>/` | The run outputs behind every figure here, for `baseline-001`, `pilot-gen-v3` (25 of the 50 items the judge was calibrated on), `corrected-001` and `corrected-002`: items, gate decisions, every human and judge label with its reasons, per-item traces, the reviewer loop's record and the metrics |
-| `analysis/comparison.json` | The baseline against `corrected-002`, threshold by threshold |
-| `visualizations/` | The five charts |
-| `ITERATION_LOG.md` | Every change to a prompt, a check or the rubric, with what it was expected to do and what it did |
+| `docs/MP1-SUMMARY.md` | The redo: process, results, limits and lessons |
+| `docs/REQUIREMENTS-CHECK.md` | The course's final checklist, item by item, with evidence |
+| `docs/DATASET-CARD.md` | The data set on one page: source, what was dropped, labels, slices, gaps |
+| `docs/MP1-FIRST-ATTEMPT.md` | The first attempt, on the Bonsai documentation |
+| `docs/TAXONOMY.md` | The faceted taxonomy the book's sections are labeled from |
+| `curation/bonsai-book-v1.3/` | The curated book: passages, the section pack the runs use, overrides, a review sheet and the licence notice |
+| `results/book-baseline-003/`, `results/book-corrected-001/`, `results/book-corrected-002/` | The redo's runs: items, gate decisions, every human and judge label with its reasons, per-item traces, the loop's and the judge loop's records, the metrics |
+| `results/book-comparison.json` | The redo's baseline against its post-correction run, threshold by threshold |
+| `results/manifest.json` | A SHA-256 for every file a reported figure rests on |
+| `results/baseline-001/`, `pilot-gen-v3/`, `corrected-001/`, `corrected-002/`, `analysis/comparison.json` | The first attempt's runs and comparison |
+| `visualizations/` | The five charts for the redo; the first attempt's are in `visualizations/first-attempt/` |
+| `ITERATION_LOG.md` | Every change to a prompt, a check or the rubric (iterations 1 to 15: the first attempt; 16 to 24: the redo) |
 
 `results/` is copied from `runs/` (which Git ignores) by `tools/export_results.py`,
-which leaves out the raw judge logs and checks that no local address or machine name
-is copied. Runs store prompt versions and hashes, not prompt text, so no source section
-is stored anywhere in `results/`; the only source words there are the short phrases the
-judge and the critic copied as evidence in their findings, a few of them from the
-manual.
-
-The Bonsai documentation pages and their section pack are in the repository
-(`data/docs/` and `data/sections.jsonl`), so every item can be checked against the text
-it was written from. The pages are an unmodified copy from the pinned IfcOpenShell tag,
-distributed under the GNU GPL v3 or later; `data/docs/NOTICE.md` gives the source and
-`data/docs/COPYING` the licence. The manual is a purchased book: its text and its
-section pack are not in the repository.
+which leaves out the raw judge logs and checks that no local address or machine name is
+copied; `tools/make_manifest.py` then writes the hashes. Runs store prompt versions and
+hashes, not prompt text; the source text is in `curation/` (the book, CC BY-SA 4.0) and
+`data/docs/` (the documentation, GPL-3.0-or-later).
 
 ## Reference sources
 
-| Source | Setup its items are written for | Task-like sections |
-| --- | --- | --- |
-| Bonsai documentation, IfcOpenShell tag `bonsai-0.9.0post1`, 25 pages | Blender 5.2 with Bonsai 0.9.0-post1, IFC4 | 86 |
-| Construye Mejor "Blender & Bonsai" manual, English translation, chapters 7 to 12 | Blender 5.0, Bonsai version not stated, IFC4 | 25 |
+| Source | Used by | Setup its items are written for | Sections |
+| --- | --- | --- | --- |
+| *Bonsai BIM for Blender*, Chad's open-source book, tag `v1.3` (commit `7d3c832`), curated | The redo | Blender 5.2 with Bonsai 0.9.0post1, IFC4 | 523 curated, 280 task-like |
+| Bonsai documentation, IfcOpenShell tag `bonsai-0.9.0post1`, 25 pages | The first attempt | Blender 5.2 with Bonsai 0.9.0-post1, IFC4 | 86 task-like |
+| Construye Mejor "Blender & Bonsai" manual, English translation, chapters 7 to 12 | The first attempt (second source) | Blender 5.0, IFC4 | 25 task-like |
 
-The documentation is the main source. The manual adds worked procedures, mostly for
-IFC data and materials, where the documentation has the fewest task sections.
+The book's curated pack is in the repository. The documentation pages and their pack are
+in `data/docs/` and `data/sections.jsonl`. The manual is a purchased book: its text and
+pack stay local.
 
-The documentation pack is in the repository. The manual is a purchased book, so its
-pack (`data/sections_manual.jsonl`) stays local and Git ignores it; without it the
-pipeline runs on the documentation alone.
+## Pipeline reference
+
+The rest of this README describes each command. Its examples are the first attempt's
+(`baseline-001`, `judge_v15`, the documentation packs); the redo uses the same
+commands with `--config config.claude.toml` and the runs and prompts shown in
+"Reproduce the redo". What the redo added: `mp1 curate` (the book), gate-v2
+(`config/gate_v2.toml`: exactly 20 per category), rubric-v5, judge prompts with a
+`code_checks` switch, `mp1 generate --rewriter critic`, `scripts/claude_cli_shim.py`
+and `scripts/judge_loop.py`.
 
 ## Setup
 
@@ -515,6 +507,12 @@ prompt, with what it was expected to do and what it did, is recorded in
 | `config/categories.toml` | The documentation source, the five categories and their pages |
 | `config/manual.toml` | The manual source: chapters, categories and heading sizes |
 | `config/gate.toml` | Gate thresholds and block-lists |
-| `config/rubric.toml` | The rubric (rubric-v2): evidence rule, hazard list and one anchor per dimension |
-| `config/rubric_v1.toml` | rubric-v1, kept unchanged |
+| `config/rubric.toml` | The rubric (rubric-v5): evidence rule, hazard list and one anchor per dimension |
+| `config/rubric_v1.toml` to `rubric_v4.toml` | Earlier rubric versions, kept unchanged |
+| `src/mp1/curate.py`, `src/mp1/taxonomy.py` | Curation of the book into labeled passages and section packs |
+| `config/taxonomy.toml`, `config/categories_book_v1_3.toml` | The taxonomy, the book's editions, and the redo's five categories |
+| `config/gate_v2.toml` | The redo's gate: 100 kept, 20 per category |
+| `scripts/claude_cli_shim.py` | An OpenAI-compatible endpoint that answers with Claude Code (`claude -p`) |
+| `scripts/judge_loop.py` | The redo's second correction stage: the judge as verifier |
+| `tools/export_results.py`, `tools/make_manifest.py` | Export of `runs/` to `results/`, and the content-hash manifest |
 | `prompts/judge_examples_v1.py`, `_v2.py` | The worked examples for `judge_v14` to `judge_v16`; each writes its prompt file and a review sheet in `docs/` |
