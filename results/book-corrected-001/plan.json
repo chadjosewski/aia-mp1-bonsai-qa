@@ -1,0 +1,842 @@
+[
+  {
+    "slot": 0,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/11-libraries/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 1,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/13-slabs-and-roofs/add-the-upper-slabs",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 2,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/fill-in-the-other-types",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 3,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/30-schedules/export-the-door-and-window-schedule",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 4,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/44-ifcpatch-recipes/write-your-own-recipe",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 5,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/02-installation/install-blender",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 6,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/18-spaces-and-zones/name-and-number-the-spaces",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 7,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/20-types-and-occurrences/change-an-occurrence-s-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 8,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/36-facility-management/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 9,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/39-clash-detection/1-smart-clash-grouping/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 10,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/06-first-project/save-the-ifc",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 11,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/12-walls/create-the-exterior-wall-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 12,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/21-materials-layers-profiles/add-surface-styles",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 13,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/26-drawings-and-views/update-drawings-after-model-changes",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 14,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/05-exploring-a-model/open-the-model",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 15,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/08-spatial-structure/rename-the-starting-structure",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 16,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/13-slabs-and-roofs/make-the-slab-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 17,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/20-types-and-occurrences/give-the-occurrences-useful-names",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 18,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/33-work-schedules-4d/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 19,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/05-exploring-a-model/look-up-an-element",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 20,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/03-interface/the-properties-panel",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 21,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/12-walls/copy-the-walls-to-the-upper-floors",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 22,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/1-groups/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 23,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/27-annotation/add-the-stair-arrow",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 24,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/38-merging-and-patching/optimise",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 25,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/04-blender-for-cad-users/measuring",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 26,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/15-openings-doors-windows/place-the-shop-door",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 27,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/23-classification-and-bsdd/add-uniclass-to-the-project",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 28,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/36-facility-management/1-brick/browse-the-model",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 29,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/39-clash-detection/run-the-check",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 30,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/03-interface/choosing-which-panels-you-see",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 31,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/14-columns-and-beams/make-the-profiles",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 32,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/23-classification-and-bsdd/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 33,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/33-work-schedules-4d/1-resources-and-crews/build-the-crew",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 34,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/43-ifcopenshell-python/a-report-outside-blender",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 35,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/02-installation/1-bonsai-viewer/cloud-connectors",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 36,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/35-services-and-systems/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 37,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/25-ids-validation/fix-and-run-again",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 38,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/34-structural-analysis/create-the-analysis-model",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 39,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/45-git-and-revisions/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 40,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/11-libraries/append-types-from-the-demo-library",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 41,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/08-spatial-structure/1-assemblies-and-nesting/linked-aggregates-repeated-units",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 42,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/other-ways-to-fill-in-properties",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 43,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/32-cost-schedules/import-a-schedule-from-csv",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 44,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/05-exploring-a-model/get-the-sample-model",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 45,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/07-schemas-units-templates/save-the-file",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 46,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/16-stairs-and-railings/make-the-stair-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 47,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/21-materials-layers-profiles/assign-the-styles-to-the-materials",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 48,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/33-work-schedules-4d/view-the-gantt-chart",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 49,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/44-ifcpatch-recipes/running-recipes",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 50,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/08-spatial-structure/set-the-elevations",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 51,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/08-spatial-structure/1-assemblies-and-nesting/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 52,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/23-classification-and-bsdd/classify-the-wall-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 53,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/46-visualization-in-cycles/keep-the-render-scene",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 54,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/44-ifcpatch-recipes/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 55,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/02-installation/1-bonsai-viewer/projects-and-models",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 56,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/19-custom-elements/1-arrays/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 57,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/21-materials-layers-profiles/add-physical-properties",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 58,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/33-work-schedules-4d/1-resources-and-crews/let-bonsai-work-it-out",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 59,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/41-interoperability/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 60,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/06-first-project/reopen-it",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 61,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/16-stairs-and-railings/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 62,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/23-classification-and-bsdd/add-codes-from-the-bsdd",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 63,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/33-work-schedules-4d/add-the-tasks",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 64,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/05-exploring-a-model/the-spatial-structure",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 65,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/02-installation/1-bonsai-viewer/cut-and-measure",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 66,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/13-slabs-and-roofs/set-the-predefined-types",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 67,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/1-groups/make-a-group-with-two-subgroups",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 68,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/31-quantity-takeoff/export-quantities-by-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 69,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/40-bcf/raise-your-own-topic",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 70,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/07-schemas-units-templates/1-project-metadata/organisations",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 71,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/16-stairs-and-railings/cut-the-stairwell",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 72,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 73,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/30-schedules/export-the-room-schedule",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 74,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/37-federation/link-the-model",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 75,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/07-schemas-units-templates/1-project-metadata/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 76,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/16-stairs-and-railings/place-the-stair",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 77,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/add-a-custom-property-set",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 78,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/46-visualization-in-cycles/1-radiance/render",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 79,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/42-large-models/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 80,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/10-georeferencing/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 81,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/15-openings-doors-windows/place-the-windows",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 82,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/24-bulk-editing/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 83,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/29-sheets-and-titleblocks/export-pdf-and-dxf",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 84,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/41-interoperability/1-cityjson/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 85,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/03-interface/warnings-at-the-top-of-properties",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 86,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/15-openings-doors-windows/make-the-door-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 87,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/20-types-and-occurrences/purge-unused-types",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 88,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/31-quantity-takeoff/run-the-take-off",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 89,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/38-merging-and-patching/check-your-own-model-first",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 90,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/06-first-project/create-the-project",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 91,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/13-slabs-and-roofs/stop-the-walls-under-the-slabs",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 92,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/23-classification-and-bsdd/add-properties-from-the-bsdd",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 93,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/46-visualization-in-cycles/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 94,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/40-bcf/clashes-to-topics",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 95,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/08-spatial-structure/fixing-a-spatial-tree-you-ve-received",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 96,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/18-spaces-and-zones/1-space-boundaries/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 97,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/24-bulk-editing/colour-the-model-by-a-property",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 98,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/32-cost-schedules/export-to-a-spreadsheet",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 99,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/39-clash-detection/from-clashes-to-issues",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 100,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/06-first-project/make-an-ifc-element",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 101,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/17-coverings-and-finishes/add-the-floor-finishes",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 102,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/override-a-value-on-one-occurrence",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 103,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/32-cost-schedules/set-up-the-schedule",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 104,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/43-ifcopenshell-python/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 105,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/07-schemas-units-templates/1-project-metadata/actors",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 106,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/08-spatial-structure/1-assemblies-and-nesting/an-assembly-of-several-elements",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 107,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/25-ids-validation/reports-and-bcf",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 108,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/36-facility-management/1-brick/relate-them-with-a-script",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 109,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/41-interoperability/1-cityjson/convert-with-a-script",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 110,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/09-grids-and-levels/add-the-grid",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 111,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/14-columns-and-beams/make-the-types",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 112,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/add-a-standard-set-to-a-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 113,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/32-cost-schedules/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 114,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/39-clash-detection/1-smart-clash-grouping/group-the-clearance-clashes",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 115,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/02-installation/1-bonsai-viewer/large-models",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 116,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/14-columns-and-beams/place-the-columns",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 117,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/24-bulk-editing/edit-properties-in-bulk",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 118,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/46-visualization-in-cycles/render-styles",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 119,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/45-git-and-revisions/sharing-through-a-remote",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  }
+]

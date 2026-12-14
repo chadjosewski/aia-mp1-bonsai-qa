@@ -1,0 +1,16 @@
+{
+  "run_id": "book-baseline-003",
+  "step": "judge",
+  "judge_prompt_version": "judge_v20s",
+  "prompt_sha256": "919650467877fea0f3831d74d2c678976e745cc6807d416b96ae0d28dee11b81",
+  "rubric_version": "rubric-v5",
+  "rubric_sha256": "b502a91ff656220fbdb6cbb69170f9e498b018d6f16d765789dce3c7caca1da6",
+  "model": "claude-sonnet-5-5",
+  "temperature": 0.0,
+  "mode": "json",
+  "max_tokens": 4000,
+  "max_attempts": 2,
+  "generator_temperature": 0.7,
+  "started": "2026-12-12T12:49:09-05:00",
+  "checks_version": "none"
+}

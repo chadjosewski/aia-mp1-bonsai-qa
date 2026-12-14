@@ -28,7 +28,8 @@ from mp1.sections import write_pack
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT = ROOT / "prompts" / "judge_v1.md"
 SPLIT = ROOT / "prompts" / "judge_v4.toml"  # one call for each dimension
-RUBRIC_FILE = ROOT / "config" / "rubric.toml"
+# Written against rubric-v2 (rubric-v3 changes wording only; see test_label.py).
+RUBRIC_FILE = ROOT / "config" / "rubric_v2.toml"
 DRAFT, RUBRIC_SHA = load_rubric(RUBRIC_FILE)
 RUBRIC = DRAFT.model_copy(update={"approved": True})
 
@@ -643,3 +644,30 @@ def test_a_claim_whose_source_words_carry_a_dropped_condition_fails(pack):
     assert result.passed is False and "changed" in result.reason
     unsupported = DimensionCheck(findings=["Tips: a claim => none"], reason="r", passed=True)
     assert _confirm_quotes(unsupported, part, section, {}).passed is False
+
+
+def test_stage_values_must_stand_in_the_step_that_covers_the_stage():
+    from mp1.judge import findings_missing_values, stage_values
+
+    assert stage_values("Set Height to 3.2 m and name it `RC 300x300`") == ["3.2", "RC 300x300"]
+    assert stage_values("Sort *Name* Ascending") == ["Name"]
+    steps = ["Select the walls and copy them to Level 1.", "Set the height to 3.2 m."]
+    covered = "Copy the walls to Level 1 => step 1: copy them to Level 1"
+    dropped = "Set the height to 3.2 m => step 1: copy them to Level 1"
+    right_step = "Set the height to 3.2 m => step 2: Set the height to 3.2 m"
+    missing = "Set the height to 3.2 m => no Step"
+    assert findings_missing_values([covered, dropped, right_step, missing], steps) == [dropped]
+
+
+def test_checks2_path_values_span_cited_steps_and_copies_cross_list_numbers():
+    from mp1.judge import findings_missing_values, unconfirmed_findings
+
+    steps = ["Locate the Schedule tools section in the row.", "Click the Generate Gantt button."]
+    split = "Click *Schedule tools \u203a Generate Gantt* => step 1: Schedule tools step 2: Generate Gantt"
+    one_step = "Click *Schedule tools \u203a Generate Gantt* => step 1: Locate the Schedule tools section"
+    assert findings_missing_values([split, one_step], steps) == [one_step]
+
+    source = "3. Select all the windows, for example with a search for `IfcWindow`.\n4. Highlight *Windows* and click **Assign Group**."
+    across = "Step 4: assign the windows => Select all the windows, for example with a search for `IfcWindow`. Highlight *Windows* and click **Assign Group**."
+    invented = "Step 5: save => Save the group to a file."
+    assert unconfirmed_findings([across, invented], source, quote_marks=False) == [invented]

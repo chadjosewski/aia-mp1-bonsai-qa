@@ -1,0 +1,41 @@
+# Example config for the redo on the Bonsai book (book-baseline-003 -> book-corrected-002).
+# Copy to config.claude.toml. The generator is a local OpenAI-compatible server (llama-server
+# with Qwen3.5-122B-A10B, thinking off) on port 18081; the judge, the critic and the rewrites
+# go to scripts/claude_cli_shim.py on port 18090. No API key goes in this file: the shim reads it
+# from its own key file, or uses the Claude Code login.
+
+# Qwen3.8-27B judge comparison (Chad, 2026-12-11): config.toml with the judge on the Mac
+# (llama-server, Qwen3.8-27B Q8_0) through local port 18082. Everything else unchanged.
+# Local settings (git-ignored). The generator is llama-server on the Mac,
+# reached through the SSH tunnel on local port 18081.
+
+[generator]
+base_url = "http://127.0.0.1:18081/v1"
+model = "qwen3.5-122b-a10b"
+api_key_env = "MP1_API_KEY"
+temperature = 0.7
+max_tokens = 1500
+mode = "json"
+max_attempts = 2
+timeout_seconds = 300
+
+# The judge: the same model on the same server, at temperature 0 (decided 2026-12-04).
+# max_tokens by judge prompt: judge_v1 ran with 1000, judge_v2 with 1500, judge_v3 and
+# judge_v4 with 2500. From judge_v5 on each call is about one dimension and a cut-off
+# answer is asked for again, so 1500 is enough and a looping answer ends sooner.
+[judge]
+base_url = "http://127.0.0.1:18090/v1"
+model = "claude-sonnet-5-5"   # via scripts/claude_cli_shim.py (claude -p on the subscription); temperature below is ignored by claude -p
+api_key_env = "MP1_API_KEY"
+temperature = 0.0
+max_tokens = 4000          # judge_v20 on: the model thinks first (reasoning budget 2048), so the limit covers both
+mode = "json"
+max_attempts = 2
+timeout_seconds = 600
+
+[run]
+gate_path = "config/gate_v2.toml"      # gate-v2 from book-baseline-002 on (Chad, 2026-12-10)
+per_category = 24                       # 120 slots, so gate-v2 can keep 100
+seed = 20261204
+sections_paths = ["curation/bonsai-book-v1.3/sections.jsonl"]
+categories_path = "config/categories_book_v1_3.toml"

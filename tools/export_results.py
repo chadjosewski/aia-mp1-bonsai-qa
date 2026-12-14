@@ -28,7 +28,12 @@ OUT = ROOT / "results"
 
 # The runs the README's figures come from. pilot-gen-v3 holds 25 of the 50 labeled
 # items the judge was calibrated against.
-RUN_IDS = ["baseline-001", "pilot-gen-v3", "corrected-001", "corrected-002"]
+RUN_IDS = [
+    "baseline-001", "pilot-gen-v3", "corrected-001", "corrected-002",
+    # The redo on the curated Bonsai book (v1.3): the baseline, the loop run with Sonnet
+    # rewrites, and the judge-loop run that is the post-correction result.
+    "book-baseline-003", "book-corrected-001", "book-corrected-002",
+]
 
 RUN_FILES = [
     "run.json",
@@ -46,6 +51,8 @@ RUN_FILES = [
     "traces.jsonl",
     "disagreements.jsonl",
     "metrics.json",
+    "label_history.json",
+    "judge_loop.jsonl",
 ]
 JUDGE_FILES = ["labels.jsonl", "run.json", "summary.json"]
 
@@ -95,6 +102,7 @@ def main() -> int:
             for version in sorted(p for p in judge_dir.iterdir() if p.is_dir()):
                 for name in JUDGE_FILES:
                     copy(version / name, OUT / run_id / "judge" / version.name / name, copied)
+    copy(RUNS / "analysis-book" / "comparison.json", OUT / "book-comparison.json", copied)
     if not IDENTIFIERS.exists():
         print(f"warning: {IDENTIFIERS.relative_to(ROOT)} is missing; only addresses are checked")
     pattern = local_pattern()

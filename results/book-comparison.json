@@ -1,0 +1,1616 @@
+{
+  "computed": "2026-12-13T17:06:41+00:00",
+  "judge": "judge_v20s",
+  "judge_coverage": {
+    "baseline": {
+      "labeled": 100,
+      "retained": 100,
+      "complete": true
+    },
+    "corrected": {
+      "labeled": 100,
+      "retained": 100,
+      "complete": true
+    }
+  },
+  "baseline": {
+    "run_id": "book-baseline-003",
+    "prompt_version": "generator_v1",
+    "judge": {
+      "n": 100,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.48,
+        "safety_specificity": 0.82,
+        "tool_realism": 0.49,
+        "scope_appropriateness": 0.1,
+        "context_clarity": 0.86,
+        "tip_usefulness": 0.86
+      },
+      "overall_pass_rate": 0.03,
+      "overall_failure_rate": 0.97,
+      "by_category": {
+        "setup_interface": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.85,
+            "tool_realism": 0.5,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.7
+          },
+          "overall_pass_rate": 0.05,
+          "overall_failure_rate": 0.95
+        },
+        "modeling": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.45,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.45,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.9,
+            "tip_usefulness": 0.85
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_materials": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.6,
+            "scope_appropriateness": 0.15,
+            "context_clarity": 0.9,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.1,
+          "overall_failure_rate": 0.9
+        },
+        "documentation_visualization": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 0.85,
+            "tool_realism": 0.45,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.75,
+            "tip_usefulness": 0.85
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "coordination_files": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.55,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.45,
+            "scope_appropriateness": 0.05,
+            "context_clarity": 0.95,
+            "tip_usefulness": 0.9
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_source": {
+        "bonsai-book-v1.3": {
+          "n": 100,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.48,
+            "safety_specificity": 0.82,
+            "tool_realism": 0.49,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.86,
+            "tip_usefulness": 0.86
+          },
+          "overall_pass_rate": 0.03,
+          "overall_failure_rate": 0.97
+        }
+      },
+      "by_aspect": {
+        "aspect.coordination_files": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.55,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.45,
+            "scope_appropriateness": 0.05,
+            "context_clarity": 0.95,
+            "tip_usefulness": 0.9
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.documentation_analysis": {
+          "n": 18,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4444,
+            "safety_specificity": 0.8889,
+            "tool_realism": 0.5,
+            "scope_appropriateness": 0.1111,
+            "context_clarity": 0.7222,
+            "tip_usefulness": 0.8889
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.ifc_data_materials": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.6,
+            "scope_appropriateness": 0.15,
+            "context_clarity": 0.9,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.1,
+          "overall_failure_rate": 0.9
+        },
+        "aspect.modeling": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.45,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.45,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.9,
+            "tip_usefulness": 0.85
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.setup_interface": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.85,
+            "tool_realism": 0.5,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.8,
+            "tip_usefulness": 0.7
+          },
+          "overall_pass_rate": 0.05,
+          "overall_failure_rate": 0.95
+        },
+        "aspect.visualization": {
+          "n": 2,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.5,
+            "tool_realism": 0.0,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.5
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_content_type": {
+        "type.procedure": {
+          "n": 81,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.3951,
+            "safety_specificity": 0.9012,
+            "tool_realism": 0.5679,
+            "scope_appropriateness": 0.0988,
+            "context_clarity": 0.8272,
+            "tip_usefulness": 0.8642
+          },
+          "overall_pass_rate": 0.0247,
+          "overall_failure_rate": 0.9753
+        },
+        "type.troubleshooting": {
+          "n": 19,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8421,
+            "safety_specificity": 0.4737,
+            "tool_realism": 0.1579,
+            "scope_appropriateness": 0.1053,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.8421
+          },
+          "overall_pass_rate": 0.0526,
+          "overall_failure_rate": 0.9474
+        }
+      },
+      "by_difficulty": {
+        "level.advanced": {
+          "n": 7,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4286,
+            "safety_specificity": 0.7143,
+            "tool_realism": 0.1429,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.8571,
+            "tip_usefulness": 0.8571
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "level.core": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.9333,
+            "tool_realism": 0.5333,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.8667,
+            "tip_usefulness": 0.7333
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "level.intermediate": {
+          "n": 78,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 0.8077,
+            "tool_realism": 0.5128,
+            "scope_appropriateness": 0.1282,
+            "context_clarity": 0.859,
+            "tip_usefulness": 0.8846
+          },
+          "overall_pass_rate": 0.0385,
+          "overall_failure_rate": 0.9615
+        }
+      },
+      "by_subject_branch": {
+        "data": {
+          "n": 24,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5417,
+            "safety_specificity": 0.7917,
+            "tool_realism": 0.5417,
+            "scope_appropriateness": 0.1667,
+            "context_clarity": 0.875,
+            "tip_usefulness": 0.9583
+          },
+          "overall_pass_rate": 0.125,
+          "overall_failure_rate": 0.875
+        },
+        "elements": {
+          "n": 17,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4706,
+            "safety_specificity": 0.8235,
+            "tool_realism": 0.4706,
+            "scope_appropriateness": 0.0588,
+            "context_clarity": 0.8824,
+            "tip_usefulness": 0.8235
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "exchange": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.7333,
+            "tool_realism": 0.4,
+            "scope_appropriateness": 0.0667,
+            "context_clarity": 0.9333,
+            "tip_usefulness": 0.8667
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "interface": {
+          "n": 7,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4286,
+            "safety_specificity": 0.8571,
+            "tool_realism": 0.7143,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.8571,
+            "tip_usefulness": 0.7143
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "outputs": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.9333,
+            "tool_realism": 0.6,
+            "scope_appropriateness": 0.1333,
+            "context_clarity": 0.7333,
+            "tip_usefulness": 0.9333
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "project_frame": {
+          "n": 13,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.2308,
+            "safety_specificity": 0.8462,
+            "tool_realism": 0.3846,
+            "scope_appropriateness": 0.1538,
+            "context_clarity": 0.7692,
+            "tip_usefulness": 0.7692
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "systems": {
+          "n": 2,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.5,
+            "tool_realism": 0.0,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.5
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "visualization": {
+          "n": 2,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.5,
+            "tool_realism": 0.0,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.5
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "whole_model": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.6,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      }
+    },
+    "human": {
+      "n": 40,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.4,
+        "safety_specificity": 0.875,
+        "tool_realism": 0.6,
+        "scope_appropriateness": 0.1,
+        "context_clarity": 0.875,
+        "tip_usefulness": 1.0
+      },
+      "overall_pass_rate": 0.025,
+      "overall_failure_rate": 0.975,
+      "by_category": {
+        "setup_interface": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.75,
+            "tool_realism": 0.75,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.625,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "modeling": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.625,
+            "scope_appropriateness": 0.125,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "ifc_data_materials": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.625,
+            "scope_appropriateness": 0.25,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "documentation_visualization": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.75,
+            "scope_appropriateness": 0.125,
+            "context_clarity": 0.875,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.125,
+          "overall_failure_rate": 0.875
+        },
+        "coordination_files": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.25,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.875,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_source": {
+        "bonsai-book-v1.3": {
+          "n": 40,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.6,
+            "scope_appropriateness": 0.1,
+            "context_clarity": 0.875,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.025,
+          "overall_failure_rate": 0.975
+        }
+      },
+      "by_aspect": {
+        "aspect.coordination_files": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.25,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.875,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.documentation_analysis": {
+          "n": 7,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4286,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.7143,
+            "scope_appropriateness": 0.1429,
+            "context_clarity": 0.8571,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.1429,
+          "overall_failure_rate": 0.8571
+        },
+        "aspect.ifc_data_materials": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.625,
+            "scope_appropriateness": 0.25,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.modeling": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.625,
+            "scope_appropriateness": 0.125,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.setup_interface": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.75,
+            "tool_realism": 0.75,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.625,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "aspect.visualization": {
+          "n": 1,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_content_type": {
+        "type.procedure": {
+          "n": 33,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.303,
+            "safety_specificity": 0.9091,
+            "tool_realism": 0.6667,
+            "scope_appropriateness": 0.1212,
+            "context_clarity": 0.8485,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0303,
+          "overall_failure_rate": 0.9697
+        },
+        "type.troubleshooting": {
+          "n": 7,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.8571,
+            "safety_specificity": 0.7143,
+            "tool_realism": 0.2857,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      },
+      "by_difficulty": {
+        "level.advanced": {
+          "n": 2,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.5,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "level.core": {
+          "n": 9,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.3333,
+            "safety_specificity": 0.8889,
+            "tool_realism": 0.6667,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.5556,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "level.intermediate": {
+          "n": 29,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4138,
+            "safety_specificity": 0.8621,
+            "tool_realism": 0.5517,
+            "scope_appropriateness": 0.1379,
+            "context_clarity": 0.9655,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0345,
+          "overall_failure_rate": 0.9655
+        }
+      },
+      "by_subject_branch": {
+        "data": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.375,
+            "safety_specificity": 0.875,
+            "tool_realism": 0.625,
+            "scope_appropriateness": 0.25,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "elements": {
+          "n": 6,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.3333,
+            "safety_specificity": 0.8333,
+            "tool_realism": 0.5,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "exchange": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.75,
+            "safety_specificity": 0.75,
+            "tool_realism": 0.25,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "interface": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.6,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.8,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.6,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "outputs": {
+          "n": 7,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.4286,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.7143,
+            "scope_appropriateness": 0.1429,
+            "context_clarity": 0.8571,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.1429,
+          "overall_failure_rate": 0.8571
+        },
+        "project_frame": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.2,
+            "safety_specificity": 0.8,
+            "tool_realism": 0.8,
+            "scope_appropriateness": 0.2,
+            "context_clarity": 0.8,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "visualization": {
+          "n": 1,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        },
+        "whole_model": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.25,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.25,
+            "scope_appropriateness": 0.0,
+            "context_clarity": 0.75,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.0,
+          "overall_failure_rate": 1.0
+        }
+      }
+    }
+  },
+  "corrected": {
+    "run_id": "book-corrected-002",
+    "prompt_version": "generator_v5",
+    "judge": {
+      "n": 100,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 0.99,
+        "safety_specificity": 0.94,
+        "tool_realism": 0.99,
+        "scope_appropriateness": 0.91,
+        "context_clarity": 1.0,
+        "tip_usefulness": 0.96
+      },
+      "overall_pass_rate": 0.81,
+      "overall_failure_rate": 0.19,
+      "by_category": {
+        "setup_interface": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.9,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.75,
+          "overall_failure_rate": 0.25
+        },
+        "modeling": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.95,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.9,
+          "overall_failure_rate": 0.1
+        },
+        "ifc_data_materials": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.95,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.85,
+          "overall_failure_rate": 0.15
+        },
+        "documentation_visualization": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.85,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.8,
+          "overall_failure_rate": 0.2
+        },
+        "coordination_files": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.95,
+            "safety_specificity": 0.95,
+            "tool_realism": 0.95,
+            "scope_appropriateness": 0.85,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.75,
+          "overall_failure_rate": 0.25
+        }
+      },
+      "by_source": {
+        "bonsai-book-v1.3": {
+          "n": 100,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.99,
+            "safety_specificity": 0.94,
+            "tool_realism": 0.99,
+            "scope_appropriateness": 0.91,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.96
+          },
+          "overall_pass_rate": 0.81,
+          "overall_failure_rate": 0.19
+        }
+      },
+      "by_aspect": {
+        "aspect.coordination_files": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.95,
+            "safety_specificity": 0.95,
+            "tool_realism": 0.95,
+            "scope_appropriateness": 0.85,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.75,
+          "overall_failure_rate": 0.25
+        },
+        "aspect.documentation_analysis": {
+          "n": 17,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.8235,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9412
+          },
+          "overall_pass_rate": 0.7647,
+          "overall_failure_rate": 0.2353
+        },
+        "aspect.ifc_data_materials": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.95,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.85,
+          "overall_failure_rate": 0.15
+        },
+        "aspect.modeling": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.95,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.9,
+          "overall_failure_rate": 0.1
+        },
+        "aspect.setup_interface": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.9,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.95
+          },
+          "overall_pass_rate": 0.75,
+          "overall_failure_rate": 0.25
+        },
+        "aspect.visualization": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        }
+      },
+      "by_content_type": {
+        "type.procedure": {
+          "n": 79,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.9873,
+            "safety_specificity": 0.962,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.962,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.962
+          },
+          "overall_pass_rate": 0.8734,
+          "overall_failure_rate": 0.1266
+        },
+        "type.troubleshooting": {
+          "n": 21,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.8571,
+            "tool_realism": 0.9524,
+            "scope_appropriateness": 0.7143,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9524
+          },
+          "overall_pass_rate": 0.5714,
+          "overall_failure_rate": 0.4286
+        }
+      },
+      "by_difficulty": {
+        "level.advanced": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.875,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.875,
+          "overall_failure_rate": 0.125
+        },
+        "level.core": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9333,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9333
+          },
+          "overall_pass_rate": 0.8667,
+          "overall_failure_rate": 0.1333
+        },
+        "level.intermediate": {
+          "n": 77,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.987,
+            "safety_specificity": 0.9351,
+            "tool_realism": 0.987,
+            "scope_appropriateness": 0.8961,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.961
+          },
+          "overall_pass_rate": 0.7922,
+          "overall_failure_rate": 0.2078
+        }
+      },
+      "by_subject_branch": {
+        "data": {
+          "n": 23,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.913,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.913,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.8261,
+          "overall_failure_rate": 0.1739
+        },
+        "elements": {
+          "n": 17,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9412,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9412
+          },
+          "overall_pass_rate": 0.8824,
+          "overall_failure_rate": 0.1176
+        },
+        "exchange": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 0.9333,
+            "safety_specificity": 1.0,
+            "tool_realism": 0.9333,
+            "scope_appropriateness": 0.8,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9333
+          },
+          "overall_pass_rate": 0.7333,
+          "overall_failure_rate": 0.2667
+        },
+        "interface": {
+          "n": 8,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.875,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.875,
+          "overall_failure_rate": 0.125
+        },
+        "outputs": {
+          "n": 15,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.8667,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9333
+          },
+          "overall_pass_rate": 0.8,
+          "overall_failure_rate": 0.2
+        },
+        "project_frame": {
+          "n": 12,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9167,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 0.8333,
+            "context_clarity": 1.0,
+            "tip_usefulness": 0.9167
+          },
+          "overall_pass_rate": 0.6667,
+          "overall_failure_rate": 0.3333
+        },
+        "systems": {
+          "n": 2,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "visualization": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "whole_model": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.8,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.8,
+          "overall_failure_rate": 0.2
+        }
+      }
+    },
+    "human": {
+      "n": 20,
+      "pass_rate_by_dimension": {
+        "answer_completeness": 1.0,
+        "safety_specificity": 0.95,
+        "tool_realism": 1.0,
+        "scope_appropriateness": 1.0,
+        "context_clarity": 1.0,
+        "tip_usefulness": 1.0
+      },
+      "overall_pass_rate": 0.95,
+      "overall_failure_rate": 0.05,
+      "by_category": {
+        "setup_interface": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.75,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.75,
+          "overall_failure_rate": 0.25
+        },
+        "modeling": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "ifc_data_materials": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "documentation_visualization": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "coordination_files": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        }
+      },
+      "by_source": {
+        "bonsai-book-v1.3": {
+          "n": 20,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.95,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.95,
+          "overall_failure_rate": 0.05
+        }
+      },
+      "by_aspect": {
+        "aspect.coordination_files": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "aspect.documentation_analysis": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "aspect.ifc_data_materials": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "aspect.modeling": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "aspect.setup_interface": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.75,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.75,
+          "overall_failure_rate": 0.25
+        }
+      },
+      "by_content_type": {
+        "type.procedure": {
+          "n": 17,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9412,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.9412,
+          "overall_failure_rate": 0.0588
+        },
+        "type.troubleshooting": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        }
+      },
+      "by_difficulty": {
+        "level.advanced": {
+          "n": 1,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "level.core": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "level.intermediate": {
+          "n": 16,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.9375,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.9375,
+          "overall_failure_rate": 0.0625
+        }
+      },
+      "by_subject_branch": {
+        "data": {
+          "n": 5,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "elements": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "exchange": {
+          "n": 3,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "interface": {
+          "n": 1,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "outputs": {
+          "n": 4,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        },
+        "project_frame": {
+          "n": 2,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 0.5,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 0.5,
+          "overall_failure_rate": 0.5
+        },
+        "whole_model": {
+          "n": 1,
+          "pass_rate_by_dimension": {
+            "answer_completeness": 1.0,
+            "safety_specificity": 1.0,
+            "tool_realism": 1.0,
+            "scope_appropriateness": 1.0,
+            "context_clarity": 1.0,
+            "tip_usefulness": 1.0
+          },
+          "overall_pass_rate": 1.0,
+          "overall_failure_rate": 0.0
+        }
+      }
+    }
+  },
+  "improvement": {
+    "judge": 0.8041,
+    "human": 0.9487
+  },
+  "checks": [
+    {
+      "check": "Baseline: schema-valid on the first attempt",
+      "value": 0.9917,
+      "target": ">= 95%",
+      "pass": true
+    },
+    {
+      "check": "Baseline: items generated",
+      "value": 120,
+      "target": ">= 50",
+      "pass": true
+    },
+    {
+      "check": "Baseline: gate passed",
+      "value": 1,
+      "target": "passed",
+      "pass": true
+    },
+    {
+      "check": "Baseline: human labels",
+      "value": 40,
+      "target": ">= 20",
+      "pass": true
+    },
+    {
+      "check": "Baseline: lowest human/judge agreement on a dimension",
+      "value": 0.85,
+      "target": ">= 80% on every dimension",
+      "pass": true
+    },
+    {
+      "check": "Corrected: schema-valid on the first attempt",
+      "value": 0.8583,
+      "target": ">= 95%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: items generated",
+      "value": 120,
+      "target": ">= 50",
+      "pass": true
+    },
+    {
+      "check": "Corrected: gate passed",
+      "value": 0,
+      "target": "passed",
+      "pass": false
+    },
+    {
+      "check": "Corrected: human labels",
+      "value": 20,
+      "target": ">= 20",
+      "pass": true
+    },
+    {
+      "check": "Corrected: lowest human/judge agreement on a dimension",
+      "value": 0.95,
+      "target": ">= 80% on every dimension",
+      "pass": true
+    },
+    {
+      "check": "Baseline: overall failure rate (judge)",
+      "value": 0.97,
+      "target": ">= 15%",
+      "pass": true
+    },
+    {
+      "check": "Failure rate reduction, baseline to corrected (judge)",
+      "value": 0.8041,
+      "target": ">= 80%",
+      "pass": true
+    },
+    {
+      "check": "Failure rate reduction, baseline to corrected (human)",
+      "value": 0.9487,
+      "target": "a measurable drop",
+      "pass": true
+    },
+    {
+      "check": "Corrected: overall pass rate (judge)",
+      "value": 0.81,
+      "target": ">= 80%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: answer_completeness pass rate (judge)",
+      "value": 0.99,
+      "target": ">= 85%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: safety_specificity pass rate (judge)",
+      "value": 0.94,
+      "target": ">= 90%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: tool_realism pass rate (judge)",
+      "value": 0.99,
+      "target": ">= 95%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: scope_appropriateness pass rate (judge)",
+      "value": 0.91,
+      "target": ">= 95%",
+      "pass": false
+    },
+    {
+      "check": "Corrected: context_clarity pass rate (judge)",
+      "value": 1.0,
+      "target": ">= 90%",
+      "pass": true
+    },
+    {
+      "check": "Corrected: tip_usefulness pass rate (judge)",
+      "value": 0.96,
+      "target": ">= 85%",
+      "pass": true
+    }
+  ],
+  "all_checks_pass": false,
+  "open_checks": 0,
+  "by_prompt_version": {
+    "generator_v1": {
+      "runs": [
+        "book-baseline-003"
+      ],
+      "human": {
+        "n": 40,
+        "pass_rate_by_dimension": {
+          "answer_completeness": 0.4,
+          "safety_specificity": 0.875,
+          "tool_realism": 0.6,
+          "scope_appropriateness": 0.1,
+          "context_clarity": 0.875,
+          "tip_usefulness": 1.0
+        },
+        "overall_pass_rate": 0.025,
+        "overall_failure_rate": 0.975
+      },
+      "judge_v20s": {
+        "n": 100,
+        "pass_rate_by_dimension": {
+          "answer_completeness": 0.48,
+          "safety_specificity": 0.82,
+          "tool_realism": 0.49,
+          "scope_appropriateness": 0.1,
+          "context_clarity": 0.86,
+          "tip_usefulness": 0.86
+        },
+        "overall_pass_rate": 0.03,
+        "overall_failure_rate": 0.97
+      }
+    },
+    "generator_v5": {
+      "runs": [
+        "book-corrected-002"
+      ],
+      "human": {
+        "n": 20,
+        "pass_rate_by_dimension": {
+          "answer_completeness": 1.0,
+          "safety_specificity": 0.95,
+          "tool_realism": 1.0,
+          "scope_appropriateness": 1.0,
+          "context_clarity": 1.0,
+          "tip_usefulness": 1.0
+        },
+        "overall_pass_rate": 0.95,
+        "overall_failure_rate": 0.05
+      },
+      "judge_v20s": {
+        "n": 100,
+        "pass_rate_by_dimension": {
+          "answer_completeness": 0.99,
+          "safety_specificity": 0.94,
+          "tool_realism": 0.99,
+          "scope_appropriateness": 0.91,
+          "context_clarity": 1.0,
+          "tip_usefulness": 0.96
+        },
+        "overall_pass_rate": 0.81,
+        "overall_failure_rate": 0.19
+      }
+    }
+  }
+}

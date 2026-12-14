@@ -13,7 +13,7 @@ from .analyze import TARGETS, analyze
 from .config import load_config
 from .gate import load_gate_config, run_gate
 from .generate import Refiner, run_generation
-from .judge import judge_dir, run_judge
+from .judge import judge_dir, rescore_judge, run_judge
 from .label import label_plan, label_status, run_labeling
 from .llm import StructuredLLM
 from .refine import load_critic
@@ -97,6 +97,14 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         critic_settings = config.judge.model_copy(
             update={"max_tokens": args.critic_max_tokens or config.judge.max_tokens}
         )
+        rewriter_llm, rewriter_model = None, "generator"
+        if args.rewriter == "critic":
+            # The rewrites run on the critic's model settings, with the generator's
+            # output limit (a rewrite is a whole item, like a first draft).
+            rewriter_settings = critic_settings.model_copy(
+                update={"max_tokens": max(config.generator.max_tokens, critic_settings.max_tokens)}
+            )
+            rewriter_llm, rewriter_model = StructuredLLM(rewriter_settings), rewriter_settings.model
         refiner = Refiner(
             critic=load_critic(args.critic),
             critic_version=args.critic.stem,
@@ -107,6 +115,8 @@ def _cmd_generate(args: argparse.Namespace) -> int:
             gate_sha256=gate_sha,
             hazards=rubric.hazards,
             rounds=args.rounds,
+            rewriter_llm=rewriter_llm,
+            rewriter_model=rewriter_model,
         )
     summary = run_generation(
         config,
@@ -192,6 +202,14 @@ def _cmd_judge(args: argparse.Namespace) -> int:
     rubric, rubric_sha = load_rubric(args.rubric or config.run.rubric_path)
     if not rubric.approved:  # checked again by run_judge; here so a refusal leaves no folder
         raise SystemExit(f"cannot judge: rubric {rubric.version} is not approved yet")
+    if args.rescore:
+        try:
+            summary = rescore_judge(config, read_packs(config.run.sections_paths), rubric,
+                                    args.prompt, args.run_id)
+        except ValueError as error:
+            raise SystemExit(f"cannot rescore: {error}") from error
+        print(json.dumps(summary, indent=2))
+        return 0
     out_dir = judge_dir(config.run.runs_dir / args.run_id, args.prompt.stem)
     out_dir.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
@@ -257,6 +275,7 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
             args.corrected,
             args.judge,
             args.out,
+            read_packs(config.run.sections_paths),
         )
     except ValueError as error:
         raise SystemExit(f"cannot analyze: {error}") from error
@@ -290,6 +309,30 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_curate(args: argparse.Namespace) -> int:
+    from .curate import book_sections, curate_source, load_overrides, summarize, write_curation
+    from .sections import write_pack
+    from .taxonomy import load_taxonomy
+
+    taxonomy = load_taxonomy(args.taxonomy)
+    source = taxonomy.sources[args.source]
+    out = args.out or Path("curation") / f"{source.id}-{source.edition}"
+    overrides = load_overrides(args.overrides or out / "overrides.toml")
+    passages = curate_source(args.book, taxonomy, args.source, overrides)
+    summary = summarize(passages, taxonomy, args.projection)
+    write_curation(passages, summary, source, out)
+    pack = book_sections(passages, taxonomy, args.projection)
+    write_pack(pack, out / "sections.jsonl")
+    print(json.dumps({k: summary[k] for k in ("passages", "curated", "excluded", "words")}))
+    for aspect, counts in summary["by_aspect"].items():
+        print(f"{aspect}\t" + "  ".join(f"{k.split('.', 1)[1]}={v}" for k, v in sorted(counts.items())))
+    print(f"procedures by {args.projection} category: "
+          + json.dumps(summary[f"procedures_by_{args.projection}_category"]))
+    print(f"wrote {len(passages)} passages and a pack of {len(pack)} sections "
+          f"({sum(s.task_like for s in pack)} task-like) to {out}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="mp1", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -313,6 +356,17 @@ def build_parser() -> argparse.ArgumentParser:
     manual.add_argument("--list", action="store_true", help="print every task-like section")
     manual.set_defaults(handler=_cmd_manual_sections)
 
+    curate = commands.add_parser(
+        "curate", help="cut a book edition into passages labeled from the taxonomy (first pass)"
+    )
+    curate.add_argument("--book", type=Path, required=True, help="the book's git checkout")
+    curate.add_argument("--taxonomy", type=Path, default=Path("config/taxonomy.toml"))
+    curate.add_argument("--source", default="bonsai-book")
+    curate.add_argument("--projection", default="mp1-v1")
+    curate.add_argument("--out", type=Path, help="default: curation/<source>-<edition>")
+    curate.add_argument("--overrides", type=Path, help="default: <out>/overrides.toml")
+    curate.set_defaults(handler=_cmd_curate)
+
     generate = commands.add_parser("generate", help="Step 1: generate items")
     generate.add_argument("--config", type=Path, default=Path("config.toml"))
     generate.add_argument("--run-id", required=True)
@@ -328,6 +382,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     generate.add_argument(
         "--rounds", type=int, default=2, help="rewrites allowed per item with --critic"
+    )
+    generate.add_argument(
+        "--rewriter",
+        choices=["generator", "critic"],
+        default="generator",
+        help="who writes the rewrites with --critic: the generator (default) or the critic's model"
     )
     generate.add_argument(
         "--critic-max-tokens",
@@ -369,6 +429,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--only-labeled", action="store_true", help="only the items the human has labeled"
     )
     judge.add_argument("--limit", type=int, help="only the first N items (for a trial)")
+    judge.add_argument("--rescore", action="store_true",
+                       help="apply the current code checks again to a finished run, from its log")
     judge.set_defaults(handler=_cmd_judge)
 
     analysis = commands.add_parser("analyze", help="Step 5: metrics, traces and charts")

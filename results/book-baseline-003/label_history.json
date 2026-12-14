@@ -1,0 +1,70 @@
+{
+  "run_id": "book-baseline-003",
+  "note": "Decisions on Chad's labels for this run, moved out of labeling.json (which mp1 label rewrites) on 2026-12-11.",
+  "events": [
+    {
+      "kind": "restamped",
+      "from": "rubric-v3",
+      "date": "2026-12-10",
+      "by": "Chad Josewski",
+      "why": "rubric-v4 writes into the D1 and D3 anchors the rules these labels were made by; Chad chose to re-stamp them without re-answering. Originals: human_labels.rubric-v3.jsonl, labeling.rubric-v3.json."
+    },
+    {
+      "kind": "restamped_v5",
+      "from": "rubric-v4",
+      "date": "2026-12-10",
+      "by": "Chad Josewski",
+      "why": "rubric-v5 settles D1 closing actions vs observations and D5 starting states as Chad labeled them; one label changed by Chad's decision: book-baseline-003-088 D1 to fail (omits the closing action). Originals: human_labels.rubric-v4.jsonl, labeling.rubric-v4.json."
+    },
+    {
+      "kind": "d5_changes",
+      "date": "2026-12-11",
+      "by": "Chad Josewski",
+      "items": [
+        "001",
+        "002",
+        "003",
+        "021",
+        "055",
+        "066",
+        "067",
+        "073",
+        "084",
+        "105"
+      ],
+      "why": "Chad chose rubric-v5 as written over his earlier, stricter D5 labels: naming the existing thing the steps work on states the starting state. Before: human_labels.rubric-v5-before-d5.jsonl."
+    },
+    {
+      "kind": "adjudication",
+      "date": "2026-12-11",
+      "by": "Chad Josewski",
+      "changes": [
+        "015 answer_completeness",
+        "025 scope_appropriateness",
+        "049 scope_appropriateness",
+        "052 answer_completeness",
+        "067 answer_completeness",
+        "088 scope_appropriateness"
+      ],
+      "basis": "runs/book-baseline-003/phase-a-disagreements-judge-v20.md (the 15 D1/D4 disagreements with judge_v20); Chad changed 6 labels and kept 9. Before: human_labels.before-adjudication.jsonl."
+    },
+    {
+      "kind": "heldout_d5_adjudication",
+      "date": "2026-12-11",
+      "by": "Chad Josewski",
+      "changes": [
+        "017->pass",
+        "030->fail",
+        "087->pass",
+        "062->pass",
+        "063->pass"
+      ],
+      "kept": [
+        "060 fail (judge pass)",
+        "020 pass (judge fail)",
+        "076 pass (judge fail)"
+      ],
+      "why": "Chad confirmed rubric-v5 D5 as written and re-checked the 8 held-out D5 disagreements (heldout-d5-disagreements-judge-v20.md) after seeing judge_v20's verdicts. Held-out D5 agreement as first labeled: 7/15. Before: human_labels.before-heldout-d5-adjudication.jsonl."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "book-baseline-003",
+  "step": "generate",
+  "prompt_version": "generator_v1",
+  "prompt_sha256": "aae0b297eb2c759704108ac9825d2134e663df5dfb0f619a80fea88b797d8c62",
+  "model": "qwen3.5-122b-a10b",
+  "temperature": 0.7,
+  "mode": "json",
+  "max_tokens": 1500,
+  "max_attempts": 2,
+  "seed": 20261204,
+  "sections_sha256": "08b5fdde7356cca0c002473f844919145578b0a87fc157f17f4b9d3ed2837e5d",
+  "per_category": 24,
+  "sources": {
+    "bonsai-book-v1.3": 280
+  },
+  "setups": [
+    "Bonsai 0.9.0post1, Blender 5.2, IFC4"
+  ],
+  "started": "2026-12-10T19:49:13+00:00"
+}
