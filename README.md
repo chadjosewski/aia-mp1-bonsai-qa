@@ -151,7 +151,8 @@ are the first requirements for the retrieval work:
 | `results/manifest.json` | A SHA-256 for every file a reported figure rests on |
 | `results/baseline-001/`, `pilot-gen-v3/`, `corrected-001/`, `corrected-002/`, `analysis/comparison.json` | The first attempt's runs and comparison |
 | `visualizations/` | The five charts for the redo; the first attempt's are in `visualizations/first-attempt/` |
-| `ITERATION_LOG.md` | Every change to a prompt, a check or the rubric (iterations 1 to 15: the first attempt; 16 to 24: the redo) |
+| `ITERATION_LOG.md` | Every change to a prompt, a check or the rubric (iterations 1 to 15: the first attempt; 16 to 24: the redo), with a summary table of what changed in each iteration and what it did |
+| `results/iteration_log.jsonl` | The redo's iterations as data: what was changed (files and recorded hashes), the runs, the metrics before and after, the decision; written by `tools/iteration_log.py` from the run files |
 
 `results/` is copied from `runs/` (which Git ignores) by `tools/export_results.py`,
 which leaves out the raw judge logs and checks that no local address or machine name is

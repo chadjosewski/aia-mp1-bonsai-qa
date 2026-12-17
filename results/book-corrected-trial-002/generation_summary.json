@@ -1,0 +1,22 @@
+{
+  "planned_slots": 10,
+  "completed_slots": 10,
+  "first_attempt_valid": 8,
+  "first_attempt_valid_rate": 0.8,
+  "valid_after_retries": 10,
+  "recovered_by_retry": 2,
+  "schema_failures": 0,
+  "transport_failures": 0,
+  "valid_by_category": {
+    "setup_interface": 2,
+    "modeling": 2,
+    "ifc_data_materials": 2,
+    "documentation_visualization": 2,
+    "coordination_files": 2
+  },
+  "valid_by_source": {
+    "bonsai-book-v1.3": 10
+  },
+  "median_latency_seconds": 32.23,
+  "finished": "2026-12-12T23:18:31+00:00"
+}

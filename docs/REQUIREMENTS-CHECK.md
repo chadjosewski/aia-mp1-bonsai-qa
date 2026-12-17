@@ -107,7 +107,7 @@ book-corrected-002 --judge judge_v20s`).
 | Step 3 log: trace_id, labeler, 6 labels, timestamp | Met | `human_labels.jsonl` |
 | Step 4 log: trace_id, judge prompt version, 6 labels, timestamp | Met | `judge/*/labels.jsonl` |
 | Step 5 log: segment metrics JSON and chart PNGs | Met | `metrics.json`, `visualizations/` |
-| Step 6 log: an iteration-log entry for every prompt change | Met | `ITERATION_LOG.md` |
+| Step 6 log: an iteration-log entry for every prompt change | Met: an entry for every change to a prompt, the rubric, the gate or the correction code, with the files changed, the hash each run recorded, and the metrics before and after | `ITERATION_LOG.md` (summary table and iterations 16 to 24), `results/iteration_log.jsonl` (`tools/iteration_log.py`) |
 | Per-item trace across Steps 1 to 4 | Met; the judge-loop stage in `judge_loop.jsonl` | `traces.jsonl`, `judge_loop.jsonl` |
 
 ## Iteration log and code quality

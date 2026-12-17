@@ -8,7 +8,7 @@
   },
   "sections_pack": {
     "path": "curation/bonsai-book-v1.3/sections.jsonl",
-    "sha256": "c313b5065ed381c5520ee0d491585c794e0223692f8522a2beb202397d204f95"
+    "sha256": "62bd8be2f5c45ef5d95e4ea0812703fbf7a4d6ffcf20ce9745d5deae25a9bdb1"
   },
   "runs": {
     "book-baseline-003": {

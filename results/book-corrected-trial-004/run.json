@@ -1,0 +1,37 @@
+{
+  "run_id": "book-corrected-trial-004",
+  "step": "generate",
+  "prompt_version": "generator_v5",
+  "prompt_sha256": "a6d149be36f84ab48216b01e71f55187853295b8465e7159cfd8f9a32c6738ff",
+  "model": "qwen3.5-122b-a10b",
+  "temperature": 0.7,
+  "mode": "json",
+  "max_tokens": 1500,
+  "max_attempts": 2,
+  "seed": 20261204,
+  "sections_sha256": "08b5fdde7356cca0c002473f844919145578b0a87fc157f17f4b9d3ed2837e5d",
+  "critic_version": "critic_v3",
+  "critic_sha256": "a0aa5ab780e8ee99083e1088894dd684d89436a81cafb088ded884c33ae424db",
+  "critic_model": "claude-sonnet-5-5",
+  "critic_temperature": 0.0,
+  "critic_max_tokens": 4000,
+  "refine_rounds": 4,
+  "rewriter_model": "claude-sonnet-5-5",
+  "gate_sha256": "a6a9851112b928505b6121bfc22f6dd0f48145c79b5471939deb660c799abf90",
+  "hazards": [
+    "losing unsaved IFC changes",
+    "editing IFC objects with plain Blender tools",
+    "the limits of undo",
+    "Git merges",
+    "moving a georeferenced model",
+    "very large models"
+  ],
+  "per_category": 2,
+  "sources": {
+    "bonsai-book-v1.3": 280
+  },
+  "setups": [
+    "Bonsai 0.9.0post1, Blender 5.2, IFC4"
+  ],
+  "started": "2026-12-13T00:50:37+00:00"
+}
