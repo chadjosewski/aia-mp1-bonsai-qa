@@ -33,6 +33,9 @@ RUN_IDS = [
     # The redo on the curated Bonsai book (v1.3): the baseline, the loop run with Sonnet
     # rewrites, and the judge-loop run that is the post-correction result.
     "book-baseline-003", "book-corrected-001", "book-corrected-002",
+    # The Phase B trials on 10 slots that the iteration log cites (iterations 21 to 23).
+    "book-corrected-trial-001", "book-corrected-trial-002",
+    "book-corrected-trial-003", "book-corrected-trial-004",
 ]
 
 RUN_FILES = [
@@ -53,6 +56,7 @@ RUN_FILES = [
     "metrics.json",
     "label_history.json",
     "judge_loop.jsonl",
+    "label_sets.json",
 ]
 JUDGE_FILES = ["labels.jsonl", "run.json", "summary.json"]
 

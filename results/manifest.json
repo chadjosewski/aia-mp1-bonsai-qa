@@ -1,0 +1,41 @@
+{
+  "dataset": "Bonsai help Q&A, curated book v1.3 (Mini Project 1 redo)",
+  "card": "docs/DATASET-CARD.md",
+  "source": {
+    "repository": "cjosewski/bonsai-book",
+    "tag": "v1.3",
+    "commit": "7d3c832"
+  },
+  "sections_pack": {
+    "path": "curation/bonsai-book-v1.3/sections.jsonl",
+    "sha256": "62bd8be2f5c45ef5d95e4ea0812703fbf7a4d6ffcf20ce9745d5deae25a9bdb1"
+  },
+  "runs": {
+    "book-baseline-003": {
+      "role": "baseline",
+      "content_hash": "4366e4c6",
+      "items": 100,
+      "files": {
+        "items.jsonl": "245c9ac5fb5243d51ffa35fdf87e0181ebff29861f48b44a87e5d8432b5e5daf",
+        "retained.jsonl": "4366e4c6a203e3e2b0eb84a54a4ba59fb59f6a7f90f65b87ee6e10731e33bf5a",
+        "gate_report.json": "fe28df4b33904ac7dcaf303016b785fc24f13fd3360b04b4277368b91b943aec",
+        "human_labels.jsonl": "5ef89b1d7f4520945cff7ba83ac074ac5d2db8abeaf8c60644efc3e1897aeec6",
+        "judge/judge_v20s/labels.jsonl": "ea8a8ff6175dbeec217f34f5688daf67b20609ac2124e2cb6039ad742d24d5c6",
+        "metrics.json": "f784d7ba502920b6c0ac45ca7e37e0b8588b0764785d38a4b65b11564c0b4e09"
+      }
+    },
+    "book-corrected-002": {
+      "role": "post-correction",
+      "content_hash": "a43fbe2c",
+      "items": 100,
+      "files": {
+        "items.jsonl": "49dabb9806508f0c3f8922cbf4344e704cfb9053fe043f8cafbeb9e189de79b6",
+        "retained.jsonl": "a43fbe2c35910572e913785bace8ff80ba6ce7561a3c1788bfeabad7b011ee98",
+        "gate_report.json": "fafa1e1d3024e7aa6ca9e1f889e4a56a7755d4a03e1896d8c5415cf55b834dbe",
+        "human_labels.jsonl": "f00dfa698a1362e10ec424dce2ec3aa92f5ce6254ddbb66685919f5574d8df77",
+        "judge/judge_v20s/labels.jsonl": "c103ce900f3b74291d497fef53a3f566c98a85d909ebd41531e52f4f08d14766",
+        "metrics.json": "b41316d145e2781b90d0fd238d06b01327719536c4693c55ae429fa9b3aadf4c"
+      }
+    }
+  }
+}

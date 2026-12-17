@@ -1,0 +1,69 @@
+diff --git a/prompts/critic_v2.toml b/prompts/critic_v3.toml
+index 8d77a90..69640e3 100644
+--- a/prompts/critic_v2.toml
++++ b/prompts/critic_v3.toml
+@@ -1,11 +1,20 @@
+-# critic_v2: the checker inside Phase B's generate-and-rewrite loop.
++# critic_v3: the checker inside Phase B's generate-and-rewrite loop, for the Bonsai book
++# (v1.3) and rubric-v5 (Chad approved the plan 2026-12-12).
+ #
+-# critic_v1 with a fifth kind of problem: an Answer that does not say what must exist
+-# before step 1 (in corrected-001 the generator put it only in equipment_problem).
++# critic_v2 with four changes:
++# - The source is the book section together with its curation notes (starting state,
++#   the book's risks for the chapter, the chapter's panel references), which the
++#   pipeline passes in <page_context>.
++# - Wrong place (rubric-v5 D3): a real control placed where the source does not put it.
++# - Closing actions (rubric-v5 D1): a closing action the section gives is a stage the
++#   steps must cover; a closing observation is not.
++# - Tips and the safety note (D2, D6, and the D4 padding seen in book-baseline-003):
++#   they must come from the source; with no risk in the source, the note names one from
++#   the hazard list (D2 needs a specific risk) rather than inventing one.
+ #
+-# It reads one generated item against its source and lists what has to change. It
+-# is not the judge: its wording is its own, it is fixed before the corrected run, and
+-# the judge that scores the run never sees it or its findings.
++# It is not the judge: its wording is its own, it is fixed before the corrected run,
++# and the judge that scores the run never sees it or its findings. It runs on the
++# judge's model (claude-sonnet-5-5), with a different prompt.
+ #
+ # template fills: setup, section_title, section_text, page_context, hazards, item.
+ # revise fills: problems, and goes back to the generator with its own item.
+@@ -15,7 +24,7 @@ You check help content for Bonsai, the BIM add-on for Blender, before it is publ
+ 
+ Setup: ${setup}.
+ 
+-The source is the section below together with its page context. Judge the item against the source only, not against what you know about Bonsai or Blender.
++The source is the book section below together with its curation notes in <page_context>, when there are any: the starting state, the risks the book names for this chapter, and the chapter's panel references. Judge the item against the source only, not against what you know about Bonsai or Blender.
+ 
+ <section title="${section_title}">
+ ${section_text}
+@@ -26,13 +35,15 @@ ${page_context}
+ ${item}
+ </item>
+ 
+-Go through the item part by part and list every problem of these five kinds:
++Go through every part of the item (question, answer, steps, tools, safety note, tips) and list every problem of these seven kinds:
+ 
+ 1. Invented: the item gives a control, menu level, shortcut, value, version, location, behaviour or consequence that the source does not give. Saying what the source says in other words, or summing it up, is not invented. Naming what must exist before the first step is not invented.
+-2. Contradicted: the item says something the source says otherwise, or drops a condition the source attaches, such as presenting an optional setting as required or a conditional action as always needed.
+-3. Missing: the section gives an action for this task that no step covers, or a step leaves out the value, unit or condition the section gives for it.
+-4. Unsourced risk: the safety note's risk comes neither from the source nor from this list: ${hazards}. A risk from the list may be named, but any consequence it gives must come from the source.
+-5. No starting point: the Answer itself does not make clear what must already exist before step 1, such as an open IFC project or the object the steps start from. Naming an existing object the answer starts from is enough; saying it only in the Problem is not.
++2. Contradicted: the item says something the source says otherwise, or drops or changes a condition the source attaches, such as making an optional setting required, a conditional action always needed, or "worth doing once" into "always".
++3. Wrong place: the item names a real control, panel, menu path or shortcut but puts it somewhere the source does not, such as a different tab, sidebar, menu or panel.
++4. Missing: the section gives an action for this task that no step covers, or a step leaves out the value, name, unit or condition the section gives for it. A closing action the section gives, such as a setting to leave as it is, is an action. A closing observation (what the reader will see, or a fact about the result) is not, and neither is opening the starting file or a method the item does not follow.
++5. Unsourced safety note or tip: the safety note's risk, or a tip's advice, comes neither from the source nor, for the safety note, from this list: ${hazards}. A risk from the list may be named, but any consequence it gives must come from the source. When the source gives no risk for these steps, the note must name a risk from the list that applies to them, without a consequence the source does not give, not supply a risk of its own.
++6. No starting point: the Answer itself does not make clear what must already exist before step 1, such as an open IFC project or the object the steps start from. Naming an existing object the answer starts from is enough; saying it only in the Problem is not.
++7. Tip repeats a step: no tip is specific to this task without saying a step again.
+ 
+ Write each problem as one line that names the part, quotes the item's words, and says what the source says instead or that it says nothing. Do not list style, length or wording that the source supports.
+ 
+@@ -44,5 +55,5 @@ A check of your item against the source found these problems:
+ 
+ ${problems}
+ 
+-Write the whole item again with every problem fixed. Where the source does not give something, leave it out rather than replace it with something else the source does not give. Keep everything that was not listed. Return the JSON object only, with the same fields as before.
++Write the whole item again with every problem fixed. Where the source does not give something, leave it out rather than replace it with something else the source does not give; a shorter item that says only what the source says is better than a fuller one. Keep everything that was not listed. Return the JSON object only, with the same fields as before.
+ '''
+\ No newline at end of file

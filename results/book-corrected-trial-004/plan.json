@@ -1,0 +1,72 @@
+[
+  {
+    "slot": 0,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/11-libraries/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 1,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/13-slabs-and-roofs/add-the-upper-slabs",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 2,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/22-property-sets/fill-in-the-other-types",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 3,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/30-schedules/export-the-door-and-window-schedule",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 4,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/44-ifcpatch-recipes/write-your-own-recipe",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 5,
+    "category": "setup_interface",
+    "section_id": "bonsai-book/v1.3/02-installation/install-blender",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 6,
+    "category": "modeling",
+    "section_id": "bonsai-book/v1.3/18-spaces-and-zones/name-and-number-the-spaces",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 7,
+    "category": "ifc_data_materials",
+    "section_id": "bonsai-book/v1.3/20-types-and-occurrences/change-an-occurrence-s-type",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 8,
+    "category": "documentation_visualization",
+    "section_id": "bonsai-book/v1.3/36-facility-management/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  },
+  {
+    "slot": 9,
+    "category": "coordination_files",
+    "section_id": "bonsai-book/v1.3/39-clash-detection/1-smart-clash-grouping/common-problems",
+    "source": "bonsai-book-v1.3",
+    "variation": 0
+  }
+]

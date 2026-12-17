@@ -14,7 +14,7 @@ Agreed with Chad on December 9:
 - Difficulty is a layer.
 
 **First source:** *Bonsai BIM for Blender*, v1, at commit `bbc6d4c` of
-[cjosewski/bonsai-book](https://github.com/cjosewski/bonsai-book).
+[chadjosewski/bonsai-book](https://github.com/chadjosewski/bonsai-book).
 - Pinned to Bonsai 0.9.0post1 and Blender 5.2, the same setup as the first run.
 - Text under CC BY-SA 4.0 and code samples under GPL-3.0, so a curated copy can sit in
   this public repository with its notice.
