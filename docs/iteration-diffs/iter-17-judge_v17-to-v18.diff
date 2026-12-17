@@ -1,0 +1,75 @@
+diff --git a/prompts/judge_v17.toml b/prompts/judge_v18.toml
+index 1bf571f..741b1d3 100644
+--- a/prompts/judge_v17.toml
++++ b/prompts/judge_v18.toml
+@@ -1,11 +1,19 @@
+-# judge_v17: judge_v15 for the redo on the curated Bonsai book (rubric-v3, D-PLAN.76).
++# judge_v18: judge_v17 for rubric-v4 (Chad, 2026-12-10), after Phase A on
++# book-baseline-003 put D1 and D5 at 52% and D3 at 68% agreement with Chad's labels.
+ #
+-# The book's sections come with curation notes (starting state, the risks the book names
+-# for the task, the chapter's panel references) in place of the rest of a docs page, so
+-# the three places that said "page context" now say "curation notes". Nothing else
+-# changes: the same instructions and the same three worked examples, whose extra evidence is now introduced as curation notes (they are taken from sections no
+-# labeled item uses) and judge_v15's model settings (Qwen3.5-122B-A10B, no thinking,
+-# max_tokens 1500).
++# - D1: a stage holds the values the section gives for it, and a Step that drops them
++#   does not cover it; opening the starting file and other methods are not stages; the
++#   section's closing notes and checks are.
++# - D3: where the item says a control is, that place is part of the control and must be
++#   in the source; a path or name the source gives in pieces (a table row, a heading)
++#   is copied in pieces joined with " … ", in the source's own words and order.
++# - D5: the Problem or the Answer must say what has to exist before step 1; a mention of
++#   the model or an object inside a step does not say it, and a task that works outside
++#   a project still has a starting state.
++#
++# The rules come from Chad's own statements (rubric-v4), not from his labeled items: the
++# worked examples are judge_v17's, from sections no labeled item uses. Model settings
++# are unchanged.
+ 
+ opening = '''
+ You check help content for Bonsai, the BIM add-on for Blender. Below are the source a help item was written from, and the item, or the parts of it that this check needs. You judge the item on one dimension, which is described after it.
+@@ -51,7 +59,7 @@ prepare = '''
+ This first part of the check lists the stages of the task asked about. The source for this dimension is the source section alone. Of the item you see the question only.
+ 
+ 1. Settle which task the question asks about. A section often documents several tasks, options or tools. Only the task asked about counts. If the section lists several operations side by side and the question asks about one of them, only that one counts.
+-2. A stage is an instruction the section gives for that task: an action it tells the reader to take, with any value, unit, version or condition the section attaches to it. An instruction to follow a procedure documented elsewhere is a stage. An alternative the section offers only for when an earlier action does not work is not a stage. A statement about what the software is, does or supports, a note on why something is useful, and a description of what a tool or field is are not stages.
++2. A stage is an instruction the section gives for that task: an action it tells the reader to take, with every value the section attaches to it: numbers, units, names, settings, sort orders, file names and folders, versions and conditions. An instruction to follow a procedure documented elsewhere is a stage. The section's closing notes and checks for the task are stages too: a setting it tells the reader to leave as it is, and a result it tells the reader to check or will now see. These are not stages: opening or loading the starting file; a second or third method for the same task (for example the command line or Python where the section also gives the interface), so list only the stages of the method the question names, or of the section's first method if it names none; an alternative the section offers only for when an earlier action does not work; and a statement about what the software is or supports, a note on why something is useful, or a description of what a tool or field is.
+ 3. Go through the section to its end, bulleted actions included, and write one finding for each stage, in the section's own words, values and conditions included.
+ 
+ If the section gives no instructions for the task, because it is a reference list of tools, fields, options or shortcuts, or only describes the software, write the single finding "nothing to check: the section gives no procedure for this task".
+@@ -145,7 +153,7 @@ These are the stages of the task asked about, listed from the section before the
+ 
+ ${stages}
+ 
+-1. For each stage above, find the Step that tells the reader to do it, with the value, unit, version or condition the stage names. Copy the words of that Step that say so. Copy them as they stand: they will be looked up in the Steps. One Step may cover several stages, and the order may differ. A Step that only mentions something related, or leaves out the value or condition, does not cover the stage.
++1. For each stage above, find the Step that tells the reader to do it, with every value the stage names: numbers, units, names, settings, sort orders, file names and folders, versions and conditions. Copy the words of that Step that say so, the values included. Copy them as they stand: they will be looked up in the Steps. One Step may cover several stages, and the order may differ. A Step that only mentions something related, or names the action but leaves out any of its values, does not cover the stage: write "no Step" for it.
+ 2. Write one finding for each stage, in one of these two shapes:
+    <the stage> => step <number>: <the words copied from that Step>
+    <the stage> => no Step
+@@ -338,11 +346,11 @@ check = '''
+ The curation notes count exactly as the section does.
+ 
+ 1. Collect, from the item only, every tool, panel, tab, menu path, button, mode and dialog that the item names in Tools, Answer, Steps, Safety and Tips. List each control once. These are not controls and are not listed: Blender, Bonsai and the add-on itself, with or without a version number (for example "Blender 5.2" or "Bonsai Add-on"); keyboard shortcuts and keys, which are checked elsewhere; the IFC schema from the setup line; and values the reader types or picks, such as a name, a number, a material, a class or a file.
+-2. For each control, look in the source for the words that name it, and copy them as they stand: they will be looked up in the source. The words must name the control itself; words that only describe an action or a general ability do not name a control. Two things do not change which control is meant: a product name in front of it (Blender, Bonsai), and a plain description of a control the source has, such as calling a field a dropdown or a tab a panel. In both cases copy the source's own words for the control. For a menu path, copy the path as the source gives it. If the source's path has a level that the item skips or changes, the item's path is not in the source.
++2. For each control, look in the source for the words that name it, and copy them as they stand: they will be looked up in the source. The words must name the control itself; words that only describe an action or a general ability do not name a control. Two things do not change which control is meant: a product name in front of it (Blender, Bonsai), and a plain description of a control the source has, such as calling a field a dropdown or a tab a panel. In both cases copy the source's own words for the control. For a menu path, copy the path as the source gives it. If the source's path has a level that the item skips or changes, the item's path is not in the source. Where the item says where a control is (a tab, a panel, a sidebar, a menu, a header, a shortcut that opens it), that place is part of the control: copy the source's words for the control and for that place. If the source gives a name or a path in pieces, for example the tab in one column of a table and the setting in another, or "**edit** icon (pencil)" for an item's "edit (pencil) icon", copy each piece in the source's own words and order and join the pieces with " … ".
+ 3. Write one finding for each control, in one of these two shapes:
+    <the control as the item names it> => <the words copied from the source>
+    <the control as the item names it> => none
+-   After "=>" write the copied words and nothing else. Write "none" when the source has no such control: the item introduces a tool, mode, panel, button or option that the source never names, or puts a control in a part of the window where the source does not have it.
++   After "=>" write the copied words and nothing else. Write "none" when the source has no such control: the item introduces a tool, mode, panel, button or option that the source never names, or puts a control in a part of the window, a menu or a tab where the source does not have it, or opens it with a key the source does not give.
+ 
+ If the item names no controls, write the single finding "nothing to check: the item names no controls".
+ 
+@@ -568,9 +576,9 @@ parts = ["question", "problem", "answer", "steps"]
+ check = '''
+ 1. Write what the question says the user wants to do, as the first finding. If the question does not say, write "goal not stated".
+ 2. Decide whether the answer addresses that goal. Write "answer addresses it" or "answer does not address it".
+-3. Decide whether the steps work inside an IFC project or on a model: creating, selecting, editing, measuring or viewing something in it. If they do, look in the Problem, the Answer and the Steps for words that mention that project or model, or the object the steps start from, and write those words in quotation marks. If there are none, write "project or model never mentioned". If the steps need no project or model, because they install something, change a setting, or work with files and folders, write "no project needed".
++3. Decide what must exist before step 1 for these steps to work: for work in a model, an open IFC project or model and the objects the steps start from (the walls to copy, the slabs to edit, the schedule to change); for work outside a project, what the steps need first (the program installed, the files to open or convert, an earlier result). Then look in the Problem and the Answer for words that say this must exist or be open before starting, and write those words in quotation marks. Words inside the Steps do not count, and neither does a passing mention of the model or of an object that does not say it already exists before step 1. If the Problem and the Answer do not say it, write "starting state not stated". If the steps start from nothing, as a first installation does, write "nothing needs to exist first".
+ 
+-Pass if the question states the goal, the answer addresses it, and the third finding is not "project or model never mentioned". Fail otherwise.
++Pass if the question states the goal, the answer addresses it, and the third finding is not "starting state not stated". Fail otherwise.
+ 
+ Three worked examples follow. They come from other sections than the one above; use them only to see where the line falls, never as a source for the item you judge.
+ 

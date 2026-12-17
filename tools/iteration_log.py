@@ -183,10 +183,11 @@ def cell_failure(r: dict) -> str:
 
 
 def write_table(its: list[dict]) -> None:
-    rows = ["| Iteration | Phase | Change | Lowest human/judge agreement, after | Overall failure rate (judge), after | Decision |",
-            "| --- | --- | --- | --- | --- | --- |"]
+    rows = ["| Iteration | Phase | Change | What changed, as a diff | Lowest human/judge agreement, after | Overall failure rate (judge), after | Decision |",
+            "| --- | --- | --- | --- | --- | --- | --- |"]
     for r in its:
-        rows.append(f"| {r['iteration']} | {r['phase']} | {r['change']} | {cell_agreement(r)} | "
+        links = ", ".join(f"[{Path(d).stem.split('-', 2)[2]}]({d})" for d in r.get("diffs", [])) or "–"
+        rows.append(f"| {r['iteration']} | {r['phase']} | {r['change']} | {links} | {cell_agreement(r)} | "
                     f"{cell_failure(r)} | {r['decision']} |")
     start, end = "<!-- redo-table -->", "<!-- /redo-table -->"
     block = (f"{start}\n### Summary of the redo's iterations\n\n"
@@ -204,8 +205,18 @@ def write_table(its: list[dict]) -> None:
     log.write_text(text, encoding="utf-8")
 
 
+DIFFS = Path("docs/iteration-diffs")
+
+
+def diffs_for(iteration: int) -> list[str]:
+    folder = ROOT / DIFFS
+    return sorted(str((DIFFS / f.name).as_posix()) for f in folder.glob(f"iter-{iteration}-*.diff"))
+
+
 def main() -> None:
     its = iterations()
+    for r in its:
+        r["diffs"] = diffs_for(r["iteration"])
     out = RES / "iteration_log.jsonl"
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in its), encoding="utf-8")
     write_table(its)

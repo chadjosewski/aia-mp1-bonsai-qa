@@ -1,0 +1,30 @@
+diff --git a/prompts/critic_v3.toml b/prompts/critic_v4.toml
+index 69640e3..fc5ae67 100644
+--- a/prompts/critic_v3.toml
++++ b/prompts/critic_v4.toml
+@@ -1,3 +1,11 @@
++# critic_v4: critic_v3 with a narrower rewrite request (Chad approved trying it,
++# 2026-12-12). In book-corrected-trial-002 (4 rounds) the critic had already flagged
++# what the judge failed, but the rewrites left it in or brought it back: softened
++# conditions ("may" became "must") and, on "Common problems" sections, tips that repeat
++# the steps and safety notes with no real risk. The check (template) is unchanged; the
++# revise text now asks for a change to the quoted words only, and says where a new tip
++# or a risk can come from. Paired with generator_v6.
++#
+ # critic_v3: the checker inside Phase B's generate-and-rewrite loop, for the Bonsai book
+ # (v1.3) and rubric-v5 (Chad approved the plan 2026-12-12).
+ #
+@@ -55,5 +63,12 @@ A check of your item against the source found these problems:
+ 
+ ${problems}
+ 
+-Write the whole item again with every problem fixed. Where the source does not give something, leave it out rather than replace it with something else the source does not give; a shorter item that says only what the source says is better than a fuller one. Keep everything that was not listed. Return the JSON object only, with the same fields as before.
++Write the whole item again with every problem fixed, and change nothing else: fix each problem in the words it quotes, and keep every other sentence word for word as it is, so that no earlier fix is undone.
++
++- Where the source does not give something, leave it out rather than replace it with something else the source does not give; a shorter item that says only what the source says is better than a fuller one.
++- Where a problem says a condition was changed, use the source's own words for it (may, can, if, when, only).
++- Where a tip repeats a step or the answer, replace it with a tip that says something new from the source: what the reader will see once the fix has worked, the source's reason for a step, or where a control is from the panel references. If the source gives nothing new, keep one tip only.
++- Where the safety note has no risk, or one the source does not give, name one risk from the source or from the hazard list that applies to these steps and say which step it affects, with no consequence the source does not give. Never write that the source names no risk.
++
++Return the JSON object only, with the same fields as before.
+ '''
