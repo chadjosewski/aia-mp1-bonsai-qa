@@ -57,6 +57,49 @@ cannot run at temperature 0; and a second correction stage used the judge as its
 verifier, which is why the reviewer's blind labels of corrected items matter. The details
 are in [`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md).
 
+### How the result was reached: the iteration log in charts
+
+Every change, with the exact diff, the runs it was measured on and its figures before
+and after, is in [`ITERATION_LOG.md`](ITERATION_LOG.md) (summary table and iterations 16
+to 24) and in `results/iteration_log.jsonl`. The two charts below are drawn from that log
+by `tools/iteration_charts.py`.
+
+**Phase B: the overall failure rate after each change.** Trials on 9 to 10 items are
+grey; full runs are blue. The target line is 19.4%, an 80% reduction from the 97% baseline.
+
+![Phase B: overall failure rate after each change](visualizations/iteration_phase_b_failure.png)
+
+**Phase A: the lowest human/judge agreement of each judge version,** on the labels it was
+tuned on and on the 15 held-out labels. Both local judges reach 80% on the labels and
+fall to 73% on held-out items; `judge_v20s` (Claude Sonnet 5.5) holds 80% or more on both.
+
+![Phase A: lowest agreement of each judge version](visualizations/iteration_phase_a_agreement.png)
+
+### The evaluation in charts
+
+Drawn by `mp1 analyze --baseline book-baseline-003 --corrected book-corrected-002 --judge
+judge_v20s`.
+
+**Before and after, per dimension,** for the judge (100 items) and the reviewer:
+
+![Before and after per dimension](visualizations/before_after_by_dimension.png)
+
+**The judge's pass rate per dimension against the brief's targets:**
+
+![Pass rate by dimension](visualizations/pass_rate_by_dimension.png)
+
+**Segment heatmap:** the judge's pass rate for each run and category on each dimension.
+
+![Segment heatmap](visualizations/segment_heatmap.png)
+
+**Human/judge agreement per dimension, for each judge version:**
+
+![Human and judge agreement](visualizations/human_llm_agreement.png)
+
+**Category distribution against the benchmark's even split:**
+
+![Category distribution](visualizations/category_distribution.png)
+
 The first attempt's results are in [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md)
 and `results/baseline-001`, `corrected-001`, `corrected-002`; its charts are in
 `visualizations/first-attempt/`.
