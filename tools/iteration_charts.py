@@ -80,13 +80,14 @@ def phase_b(its: list[dict]) -> None:
         ax.text(bar.get_x() + bar.get_width() / 2, v + 1.5, f"{v}%\n({items} items)", ha="center", fontsize=8)
     ax.axhline(19.4, color=TARGET, linestyle="--", linewidth=1.5,
                label="Target: at most 19.4% (an 80% reduction from 97%)")
-    ax.bar([], [], color=FULL, label="Full run (75–100 items)")
-    ax.bar([], [], color=TRIAL, label="Trial (9–10 items)")
+    from matplotlib.patches import Patch
+    handles, _ = ax.get_legend_handles_labels()
+    handles += [Patch(color=FULL, label="Full run (75–100 items)"), Patch(color=TRIAL, label="Trial (9–10 items)")]
     ax.set_xticks(range(len(rows)), [r[0] for r in rows], fontsize=8)
     ax.set_ylim(0, 112)
     ax.set_ylabel("Items failing at least one dimension (%)")
     ax.set_title("Phase B: overall failure rate (judge_v20s) after each change (iterations 16–24)")
-    ax.legend(loc="upper right", fontsize=8, frameon=False)
+    ax.legend(handles=handles, loc="upper right", fontsize=8, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(OUT / "iteration_phase_b_failure.png")
