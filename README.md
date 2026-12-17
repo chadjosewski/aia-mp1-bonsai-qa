@@ -1,6 +1,6 @@
-# Bonsai help Q&A: synthetic data and evaluation (Mini Project 1)
+# Bonsai help Q&A: synthetic data and evaluation
 
-A course example. The pipeline generates help questions and answers for
+An evaluation pipeline for an AI help assistant. It generates help questions and answers for
 [Bonsai](https://bonsaibim.org/), the BIM add-on for Blender, checks them, has a human
 and an LLM judge label them on six quality dimensions, and then corrects the generation
 prompt and measures the improvement.
@@ -11,14 +11,14 @@ evidence the generator, the judge and the human reviewer use.
 
 ## Status
 
-Done on 2026-12-13, redone on Chad's curated Bonsai book (release v1.3) after the
-instructor's review of the first attempt. The judge is calibrated, and after correction
+Done on 2026-12-13, redone on Chad's curated Bonsai book (release v1.3) after a review of the
+first attempt traced its problems to the uncurated source. The judge is calibrated, and after correction
 81 of 100 items pass all six dimensions (an 80.4% reduction in failures). One
 per-dimension target is not met: D4 at 91% against 95%.
 [`docs/MP1-SUMMARY.md`](docs/MP1-SUMMARY.md) summarises the redo: the process, what
 worked, what did not, the results and their limits.
-[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the
-course's final checklist, with evidence. [`docs/DATASET-CARD.md`](docs/DATASET-CARD.md) describes the data set on one page, with content hashes in `results/manifest.json`. The first attempt, on the Bonsai documentation,
+[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each acceptance
+criterion, with evidence. [`docs/DATASET-CARD.md`](docs/DATASET-CARD.md) describes the data set on one page, with content hashes in `results/manifest.json`. The first attempt, on the Bonsai documentation,
 is in [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md); the rest of this README
 still describes the pipeline as built for it, and the commands are the same.
 
@@ -158,7 +158,7 @@ A fresh run will not reproduce the figures exactly: the generator runs at temper
 0.7, and Claude Code cannot set the judge's temperature, so the judge's verdicts vary
 from run to run (seven items passed inside the judge loop and failed the fresh pass).
 The runs behind the Results are exported in `results/`.
-## Limits found, for the RAG project
+## Limits found, for retrieval work
 
 Curating the source fixed most of what limited the first attempt (its limits are in
 [`docs/MP1-FIRST-ATTEMPT.md`](docs/MP1-FIRST-ATTEMPT.md)). What the redo still runs into
@@ -184,7 +184,7 @@ are the first requirements for the retrieval work:
 | Path | Contents |
 | --- | --- |
 | `docs/MP1-SUMMARY.md` | The redo: process, results, limits and lessons |
-| `docs/REQUIREMENTS-CHECK.md` | The course's final checklist, item by item, with evidence |
+| `docs/REQUIREMENTS-CHECK.md` | The acceptance criteria, item by item, with evidence |
 | `docs/DATASET-CARD.md` | The data set on one page: source, what was dropped, labels, slices, gaps |
 | `docs/MP1-FIRST-ATTEMPT.md` | The first attempt, on the Bonsai documentation |
 | `docs/TAXONOMY.md` | The faceted taxonomy the book's sections are labeled from |
@@ -316,8 +316,7 @@ Then, across the batch:
   (the 20% target with a small tolerance) and of the kept set. If the kept set is out
   of balance, items are taken from the largest category, latest slot first, until the
   smallest category holds its share.
-- **Size.** At least 50 items must be kept. This is the project's own floor; the
-  course brief asks for 50 generated.
+- **Size.** At least 50 items must be kept. This is the project's own floor.
 
 The gate passes when at least 95% of slots gave a schema-valid item on the first
 attempt, the distribution holds and the floor is met. It writes:
@@ -359,8 +358,8 @@ a session can stop anywhere.
 
 **How the baseline labels were made.** The reviewer labeled the 25 items of
 `baseline-001` on 2026-12-04 and used ChatGPT (Astra High) as a verifier while doing
-so. The course instructor allowed an LLM for this step of the exercise and said it
-would not be acceptable when preparing real training data. The labels are therefore
+so. An LLM was accepted for this step of the exercise; it would not be acceptable
+when preparing real training data. The labels are therefore
 LLM-assisted, not unaided human judgments, and the agreement figures for this run
 compare the judge with a reviewer who was assisted by a different model.
 
