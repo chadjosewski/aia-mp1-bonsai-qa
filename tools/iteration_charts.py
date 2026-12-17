@@ -53,7 +53,7 @@ def phase_a(its: list[dict]) -> None:
     ax.set_ylim(0, 105)
     ax.set_ylabel("Lowest agreement across D1–D6 (%)")
     ax.set_title("Phase A: lowest human/judge agreement of each judge version (iterations 17–20)")
-    ax.legend(loc="lower right", fontsize=8, frameon=False)
+    ax.legend(loc="upper left", fontsize=8, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(OUT / "iteration_phase_a_agreement.png")
