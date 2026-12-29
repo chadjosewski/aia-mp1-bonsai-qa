@@ -9,6 +9,18 @@ Each item is written from one section of a reference source, for the software se
 that source describes. That section, with the rest of its page as context, is the only
 evidence the generator, the judge and the human reviewer use.
 
+## At a glance
+
+| | |
+| --- | --- |
+| **Problem** | Show, before launch, whether an AI help assistant's answers are complete, safe and grounded in its documentation, when no real user questions exist yet |
+| **Status** | Complete (December 13, 2026). An evaluation pipeline, not a deployed assistant |
+| **Data** | 100 help items, 20 in each of five categories, each written from one section of a curated technical book (523 sections) |
+| **Models** | Qwen3.5-122B-A10B (local, llama-server) writes first drafts; Claude Sonnet 5.5 is the judge, critic and rewriter; any OpenAI-compatible endpoint works |
+| **Evaluation** | Six-dimension rubric; human labels on 40 baseline items (15 held out) and 20 corrected items; the judge must agree with the human on 80% of items on every dimension, held-out items included, before its scores count |
+| **Result** | Items passing all six dimensions: 3% before correction, 81% after (judge); 95% of 20 corrected items by blind human labels. One target missed: 91% against 95% on the invention check |
+| **More** | Project page with charts: <https://aia-portfolio.cjosewski.workers.dev/projects/bonsai> · write-up: <https://aia-portfolio.cjosewski.workers.dev/posts/synthetic-data-llm-judges> |
+
 ## Status
 
 Done on 2026-12-13, redone on Chad's curated Bonsai book (release v1.3) after a review of the
